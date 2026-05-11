@@ -1,0 +1,1701 @@
+<style>
+:root{
+  --ff-sans: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', '나눔고딕', AppleSDGothicNeo, '애플 SD 산돌고딕 Neo', sans-serif;
+  --ff-serif: 'Noto Serif KR', 'NanumMyeongjo', '나눔명조', 'Batang', '바탕', serif;
+  --ff-mono: 'JetBrains Mono', Consolas, 'Courier New', 'D2Coding', monospace;
+  --ff-deco: 'Cinzel', 'Times New Roman', Georgia, serif;
+  --bg:#F7F4EE; --bg2:#FDFCF8; --bg3:#F0ECE3; --bg4:#E8E2D6;
+  --gold:#A87820; --gold2:#C99A2A; --gold-dim:#D4B060;
+  --gold-bg:#FBF4E0; --gold-border:#D4B060;
+  --text:#1A1510; --text2:#5A4E3C; --text3:#9A8E7A; --text-dim:#B8AE9A;
+  --border:#D0C8B4; --border-lo:#E0D8C8;
+  --red:#A32D2D; --red-bg:#FCEBEB; --red-border:#F09595;
+  --blue:#185FA5; --blue-bg:#E6F1FB; --blue-border:#B5D4F4;
+  --green:#0F6E56; --green-bg:#E1F5EE; --green-border:#9FE1CB;
+  --amber:#BA7517; --amber-bg:#FAEEDA; --amber-border:#FAC775;
+  --umber:#5A4010; --umber-bg:#F5EED8; --umber-bdr:#C8A040;
+  --horn:#1A4020; --horn-bg:#EEF5EC; --horn-bdr:#68A868;
+  --mand:#103050; --mand-bg:#EAF0F8; --mand-bdr:#5878A8;
+  --grey:#3A3530; --grey-bg:#EBE7E0; --grey-bdr:#8A8478;
+}
+
+.field-doc-wrap{background:var(--bg);color:var(--text);font-family:var(--ff-sans);font-size:14px;line-height:1.6;}
+.field-doc-wrap 
+.doc-header{background:var(--bg2);border-bottom:2px solid var(--gold-border);padding:20px 40px 0;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.header-top{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;}
+.doc-season{font-family:var(--ff-deco);font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;background:var(--gold-bg);border:1px solid var(--gold-border);padding:3px 10px;border-radius:3px;}
+.doc-title{font-family:var(--ff-serif);font-size:18px;font-weight:700;color:var(--text);}
+.doc-meta{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+.meta-tag{font-size:11px;padding:3px 10px;border-radius:3px;background:var(--bg3);border:1px solid var(--border-lo);color:var(--text3);}
+.meta-tag.ver{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold);font-weight:700;}
+.meta-tag.draft{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber);font-weight:600;}
+.tab-bar{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border-lo) transparent;}
+.tab-bar::-webkit-scrollbar{height:3px;}
+.tab-bar::-webkit-scrollbar-thumb{background:var(--border-lo);}
+.tab-btn{flex-shrink:0;padding:10px 16px;font-size:12px;font-weight:500;color:var(--text3);background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap;font-family:var(--ff-sans);display:flex;align-items:center;gap:6px;}
+.tab-btn:hover{color:var(--text);background:var(--bg3);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600;}
+.tab-snum{font-size:9px;font-family:var(--ff-mono);opacity:.55;}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.pane{max-width:1080px;margin:0 auto;padding:36px 48px 80px;}
+.sec-hd{margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--border-lo);}
+.sec-code{font-family:var(--ff-deco);font-size:10px;letter-spacing:.16em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:6px;}
+.sec-title{font-family:var(--ff-serif);font-size:24px;font-weight:700;color:var(--text);line-height:1.3;}
+.sec-desc{font-size:13px;color:var(--text2);margin-top:8px;line-height:1.7;}
+.sub-hd{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin:32px 0 14px;display:flex;align-items:center;gap:8px;}
+.sub-hd::before{content:'▶';font-size:8px;}
+.sub-hd-2{font-size:13px;font-weight:600;color:var(--text);margin:20px 0 10px;padding-left:12px;border-left:3px solid var(--gold);}
+p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px;}
+p.lead{font-size:14px;color:var(--text);}
+ul,ol{padding-left:20px;margin-bottom:14px;}
+li{font-size:13px;color:var(--text2);line-height:1.85;margin-bottom:3px;}
+strong{color:var(--text);font-weight:600;}
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin:14px 0 22px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+thead tr{background:var(--bg3);}
+thead th{padding:10px 14px;text-align:left;font-size:10.5px;font-weight:700;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border-lo);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018);}
+tbody tr:hover{background:var(--gold-bg);}
+tbody td{padding:9px 14px;color:var(--text);vertical-align:top;line-height:1.7;}
+.td-c{text-align:center;}
+code{font-family:var(--ff-mono);font-size:11px;background:var(--bg3);color:#185FA5;padding:2px 6px;border-radius:4px;border:1px solid var(--border-lo);}
+.b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.04em;white-space:nowrap;}
+.b-ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.b-nw{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.b-tbd{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);}
+.b-p1{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+.b-sc{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.b-c{background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.cl{border-left:3px solid;padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px;line-height:1.75;}
+.cl-g{border-color:var(--gold);background:var(--gold-bg);color:var(--text2);}
+.cl-g strong{color:var(--gold);}
+.cl-b{border-color:var(--blue);background:var(--blue-bg);color:#1A3A60;}
+.cl-r{border-color:var(--red);background:var(--red-bg);color:#7A1A1A;}
+.cl-a{border-color:var(--amber);background:var(--amber-bg);color:#6A3A00;}
+.cl-lbl{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;opacity:.75;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:22px;}
+.ic{background:var(--bg2);border:1px solid var(--border-lo);border-radius:8px;padding:14px 16px;}
+.ic-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;}
+.ic-val{font-size:13px;color:var(--text);line-height:1.6;font-weight:500;}
+.ic-val.gd{color:var(--gold);}
+pre{background:#1A1510;color:#E8DCB8;font-family:var(--ff-mono);font-size:11.5px;padding:16px 18px;border-radius:8px;overflow-x:auto;margin:12px 0 20px;line-height:1.7;border:1px solid var(--border);}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit;}
+.json-key{color:#D4B060;}
+.json-str{color:#9FE1CB;}
+.json-com{color:#8A8478;font-style:italic;}
+.ascii-flow{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:18px 22px;font-family:var(--ff-mono);font-size:11px;line-height:1.85;color:var(--text2);white-space:pre;overflow-x:auto;margin:12px 0 22px;}
+.round-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 24px;}
+.round-card{border-radius:10px;padding:18px;border:1px solid;position:relative;overflow:hidden;}
+.round-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.round-card.r1{background:var(--grey-bg);border-color:var(--grey-bdr);}
+.round-card.r1::before{background:linear-gradient(90deg,transparent,var(--grey),transparent);}
+.round-card.r2{background:var(--gold-bg);border-color:var(--gold-border);}
+.round-card.r2::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.round-card.r3{background:var(--red-bg);border-color:var(--red-border);}
+.round-card.r3::before{background:linear-gradient(90deg,transparent,var(--red),transparent);}
+.rc-num{font-family:var(--ff-deco);font-size:11px;font-weight:700;letter-spacing:.16em;margin-bottom:4px;}
+.round-card.r1 .rc-num{color:var(--grey);}
+.round-card.r2 .rc-num{color:var(--gold);}
+.round-card.r3 .rc-num{color:var(--red);}
+.rc-name{font-family:var(--ff-serif);font-size:15px;font-weight:700;margin-bottom:10px;color:var(--text);}
+.rc-detail{font-size:12px;color:var(--text2);line-height:1.7;}
+.rc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.rc-chip{font-size:9.5px;padding:2px 7px;border-radius:3px;font-weight:600;letter-spacing:.04em;}
+.rc-chip.score{background:rgba(168,120,32,.15);color:var(--gold);}
+.rc-chip.pool{background:rgba(0,0,0,.06);color:var(--text2);}
+.house-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 22px;}
+.hc{border-radius:10px;border:1px solid;padding:16px;position:relative;overflow:hidden;}
+.hc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.hc.umb{background:var(--umber-bg);border-color:var(--umber-bdr);}
+.hc.umb::before{background:linear-gradient(90deg,transparent,var(--umber),transparent);}
+.hc.hrn{background:var(--horn-bg);border-color:var(--horn-bdr);}
+.hc.hrn::before{background:linear-gradient(90deg,transparent,var(--horn),transparent);}
+.hc.mnd{background:var(--mand-bg);border-color:var(--mand-bdr);}
+.hc.mnd::before{background:linear-gradient(90deg,transparent,var(--mand),transparent);}
+.hc-name{font-family:var(--ff-serif);font-size:14px;font-weight:700;margin-bottom:6px;}
+.hc.umb .hc-name{color:var(--umber);}
+.hc.hrn .hc-name{color:var(--horn);}
+.hc.mnd .hc-name{color:var(--mand);}
+.hc-line{font-size:11.5px;line-height:1.65;}
+.hc.umb .hc-line{color:#7A5818;}
+.hc.hrn .hc-line{color:#2A6030;}
+.hc.mnd .hc-line{color:#204060;}
+.sb-cut{display:grid;grid-template-columns:60px 70px 1fr 1fr 1fr;gap:0;background:var(--bg2);border:1px solid var(--border-lo);border-bottom:none;font-size:12px;}
+.sb-cut:first-child{border-radius:8px 8px 0 0;}
+.sb-cut:last-child{border-bottom:1px solid var(--border-lo);border-radius:0 0 8px 8px;}
+.sb-cut.head{background:var(--bg3);font-size:10.5px;font-weight:700;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;}
+.sb-cell{padding:10px 12px;border-right:1px solid var(--border-lo);line-height:1.65;}
+.sb-cell:last-child{border-right:none;}
+.sb-cell.cut-num{font-family:var(--ff-mono);font-weight:700;color:var(--gold);text-align:center;}
+.sb-cell.cut-len{font-family:var(--ff-mono);color:var(--text2);text-align:center;}
+.formula{background:#1A1510;color:#E8DCB8;font-family:var(--ff-mono);font-size:12px;padding:18px 20px;border-radius:8px;line-height:2;border-left:3px solid var(--gold);margin:14px 0 22px;}
+.formula .var{color:#D4B060;font-weight:600;}
+.doc-footer{background:var(--bg3);border-top:1px solid var(--border);padding:24px 48px;text-align:center;font-size:11px;color:var(--text3);}
+.doc-footer .conf{color:var(--red);font-weight:700;letter-spacing:.08em;font-family:var(--ff-deco);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 22px;}
+@media (max-width:760px){.two-col{grid-template-columns:1fr;}}
+.hist-row{display:grid;grid-template-columns:60px 100px 80px 1fr;gap:0;background:var(--bg2);border:1px solid var(--border-lo);border-bottom:none;font-size:12px;}
+.hist-row.head{background:var(--bg3);font-size:10.5px;font-weight:700;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;}
+.hist-row:first-child{border-radius:7px 7px 0 0;}
+.hist-row:last-child{border-bottom:1px solid var(--border-lo);border-radius:0 0 7px 7px;}
+.hist-cell{padding:9px 12px;border-right:1px solid var(--border-lo);line-height:1.6;}
+.hist-cell:last-child{border-right:none;}
+.hist-ver{font-family:var(--ff-mono);font-weight:700;color:var(--gold);}
+.collab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:14px 0 22px;}
+.collab{background:var(--bg2);border:1px solid var(--border-lo);border-radius:8px;padding:14px 16px;border-left:3px solid var(--amber);}
+.collab.crit{border-left-color:var(--red);background:var(--red-bg);}
+.collab-tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.collab.crit .collab-tag{color:var(--red);}
+.collab:not(.crit) .collab-tag{color:var(--amber);}
+.collab-ttl{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.5;}
+.collab-meta{font-size:11px;color:var(--text3);line-height:1.5;}
+/* ── UI MOCKUP COMMON ── */
+.mock-wrap{margin:14px 0 22px;}
+.mock-cap{font-size:10.5px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.mock-cap::before{content:'◉';color:var(--gold);font-size:9px;}
+/* ── HUD MOCK (in-game) ── */
+.hud-mock{background:linear-gradient(180deg,#241A0E 0%,#0E0908 100%);border-radius:10px;padding:24px;position:relative;min-height:280px;border:1px solid var(--gold-border);box-shadow:0 4px 20px rgba(0,0,0,.3);overflow:hidden;}
+.hud-mock::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 50% -20%,rgba(168,120,32,.18),transparent 60%);pointer-events:none;}
+.hud-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px;position:relative;z-index:2;}
+.hud-round-ind{display:flex;align-items:center;gap:8px;color:#E8DCB8;font-family:var(--ff-mono);font-size:12px;background:rgba(0,0,0,.4);border:1px solid rgba(212,176,96,.3);border-radius:20px;padding:8px 14px;}
+.hud-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold-dim);background:transparent;}
+.hud-dot.done{background:var(--green);border-color:var(--green);position:relative;box-shadow:0 0 8px rgba(15,110,86,.6);}
+.hud-dot.done::after{content:'✓';color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:9px;font-weight:700;}
+.hud-dot.cur{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px rgba(168,120,32,.8);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px rgba(168,120,32,.5);}50%{box-shadow:0 0 16px rgba(168,120,32,1);}}
+.hud-round-lbl{margin-left:6px;color:var(--gold-dim);font-size:11px;letter-spacing:.08em;}
+.hud-timer{font-family:var(--ff-mono);font-size:28px;font-weight:700;color:var(--gold);text-shadow:0 0 12px rgba(168,120,32,.5);background:rgba(0,0,0,.4);border:1px solid rgba(212,176,96,.3);border-radius:8px;padding:6px 16px;}
+.hud-opp{background:rgba(168,120,32,.12);border:1px solid var(--gold-border);border-radius:8px;padding:12px 16px;color:#E8DCB8;font-size:12px;position:relative;z-index:2;backdrop-filter:blur(4px);}
+.hud-opp-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.hud-opp-name{display:flex;align-items:center;gap:8px;color:#FAC775;font-weight:600;font-size:13px;}
+.hud-opp-crest{width:18px;height:18px;border-radius:50%;background:var(--umber-bdr);border:1px solid #FAC775;display:inline-block;}
+.hud-opp-hp{color:var(--text-dim);font-size:10.5px;font-family:var(--ff-mono);}
+.hud-bar{height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.1);}
+.hud-bar-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:78%;box-shadow:0 0 8px rgba(168,120,32,.4);}
+.hud-toast{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(20,12,8,.92);border:1px solid rgba(212,176,96,.4);border-radius:6px;padding:8px 16px;font-size:11px;color:#E8DCB8;z-index:3;}
+.hud-toast::before{content:'⚠';color:var(--amber);margin-right:6px;}
+/* ── WORLDMAP MARKER MOCK ── */
+.map-mock{background:linear-gradient(135deg,#2A2018 0%,#1A1510 100%);border-radius:10px;padding:20px;border:1px solid var(--border);min-height:200px;position:relative;overflow:hidden;}
+.map-mock::before{content:'';position:absolute;top:-50%;left:-50%;right:-50%;bottom:-50%;background:repeating-linear-gradient(0deg,transparent 0,transparent 28px,rgba(212,176,96,.04) 28px,rgba(212,176,96,.04) 29px),repeating-linear-gradient(90deg,transparent 0,transparent 28px,rgba(212,176,96,.04) 28px,rgba(212,176,96,.04) 29px);pointer-events:none;}
+.map-region{position:relative;color:var(--gold-dim);font-family:var(--ff-deco);font-size:9.5px;letter-spacing:.16em;padding:6px 10px;background:rgba(0,0,0,.3);border:1px solid rgba(212,176,96,.2);border-radius:3px;display:inline-block;margin-bottom:14px;}
+.map-marker-area{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;}
+.map-pin{width:50px;height:50px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,var(--gold),var(--gold2));transform:rotate(-45deg);box-shadow:0 6px 20px rgba(168,120,32,.5);position:relative;animation:bob 2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:rotate(-45deg) translateY(0);}50%{transform:rotate(-45deg) translateY(-4px);}}
+.map-pin::before{content:'⚔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);color:#1A1510;font-size:22px;font-weight:700;}
+.map-pin::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%) rotate(45deg);width:30px;height:8px;background:radial-gradient(ellipse,rgba(168,120,32,.4),transparent 70%);border-radius:50%;}
+.map-marker-info{background:rgba(20,12,8,.85);border:1px solid var(--gold-border);border-radius:6px;padding:10px 14px;backdrop-filter:blur(4px);text-align:center;min-width:240px;}
+.map-marker-title{font-family:var(--ff-serif);color:#FAC775;font-size:13px;font-weight:700;margin-bottom:4px;}
+.map-marker-time{color:var(--gold-dim);font-family:var(--ff-mono);font-size:11px;}
+.map-marker-time .clock{color:var(--amber);}
+/* ── ENTRY PANEL MOCK ── */
+.panel-mock{background:linear-gradient(180deg,#1F1810 0%,#0E0908 100%);border:2px solid var(--gold-border);border-radius:10px;padding:0;overflow:hidden;max-width:420px;margin:0 auto;box-shadow:0 8px 32px rgba(0,0,0,.4);}
+.panel-hd{background:linear-gradient(90deg,rgba(168,120,32,.25),rgba(168,120,32,.05));border-bottom:1px solid var(--gold-border);padding:14px 20px;display:flex;align-items:center;gap:10px;}
+.panel-crest{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--gold2));border:2px solid var(--gold-dim);flex-shrink:0;}
+.panel-title{font-family:var(--ff-serif);font-size:14px;font-weight:700;color:#FAC775;}
+.panel-body{padding:16px 20px;color:#E8DCB8;font-size:11.5px;line-height:1.7;}
+.panel-section{margin-bottom:14px;}
+.panel-lbl{font-family:var(--ff-deco);font-size:9px;letter-spacing:.18em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:5px;}
+.panel-text{color:#D4C8B0;font-size:11.5px;}
+.panel-rewards{display:flex;gap:6px;margin-top:6px;}
+.panel-reward-slot{width:36px;height:36px;border:1px solid var(--gold-border);border-radius:5px;background:rgba(168,120,32,.12);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold-dim);}
+.panel-meta-row{display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;border-bottom:1px dashed rgba(212,176,96,.15);}
+.panel-meta-row:last-child{border-bottom:none;}
+.panel-meta-k{color:var(--text-dim);}
+.panel-meta-v{color:#E8DCB8;font-family:var(--ff-mono);}
+.panel-meta-v.warn{color:var(--amber);}
+.panel-buttons{display:flex;gap:8px;padding:12px 20px;background:rgba(0,0,0,.3);border-top:1px solid rgba(212,176,96,.2);}
+.btn-mock{flex:1;padding:9px 0;border-radius:5px;font-size:12px;font-weight:600;text-align:center;letter-spacing:.04em;font-family:var(--ff-sans);cursor:default;}
+.btn-mock.primary{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1A1510;border:1px solid var(--gold-dim);box-shadow:0 2px 8px rgba(168,120,32,.4);}
+.btn-mock.secondary{background:rgba(60,50,40,.6);color:#D4C8B0;border:1px solid rgba(212,176,96,.2);}
+/* ── BUFFER UI MOCK ── */
+.buffer-mock{background:linear-gradient(180deg,#1A1510 0%,#0E0908 100%);border:1px solid var(--gold-border);border-radius:10px;padding:32px 24px;text-align:center;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;}
+.buffer-mock::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 50% 30%,rgba(168,120,32,.2),transparent 65%);pointer-events:none;}
+.buffer-result{position:relative;z-index:2;font-family:var(--ff-deco);font-size:32px;font-weight:700;color:var(--gold);letter-spacing:.16em;text-shadow:0 0 20px rgba(168,120,32,.6),0 4px 8px rgba(0,0,0,.6);}
+.buffer-result.lose{color:var(--red);text-shadow:0 0 20px rgba(163,45,45,.5),0 4px 8px rgba(0,0,0,.6);}
+.buffer-sub{position:relative;z-index:2;font-family:var(--ff-serif);color:#D4C8B0;font-size:14px;}
+.buffer-hp-wrap{position:relative;z-index:2;width:280px;}
+.buffer-hp-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--gold-dim);font-family:var(--ff-mono);margin-bottom:5px;letter-spacing:.06em;}
+.buffer-hp-bar{height:14px;background:rgba(255,255,255,.06);border:1px solid rgba(212,176,96,.25);border-radius:7px;overflow:hidden;position:relative;}
+.buffer-hp-fill{height:100%;background:linear-gradient(90deg,#5BBA8C,#0F6E56);width:50%;position:relative;animation:hpRecover 2.5s ease-out infinite;}
+@keyframes hpRecover{0%{width:50%;}50%{width:100%;}100%{width:100%;}}
+.buffer-hp-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);}
+.buffer-next{position:relative;z-index:2;font-size:11px;color:var(--text-dim);font-family:var(--ff-mono);letter-spacing:.06em;margin-top:4px;}
+.buffer-next .num{color:var(--amber);font-size:14px;font-weight:700;}
+/* ── RESULT SCREEN MOCK ── */
+.result-mock{background:linear-gradient(180deg,#1F1810 0%,#0E0908 100%);border:2px solid var(--gold-border);border-radius:10px;overflow:hidden;max-width:520px;margin:0 auto;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.result-hd{background:linear-gradient(180deg,rgba(168,120,32,.4),rgba(168,120,32,.1));border-bottom:1px solid var(--gold-border);padding:24px;text-align:center;position:relative;}
+.result-hd::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:160px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.result-rank{font-family:var(--ff-deco);font-size:36px;font-weight:700;color:var(--gold);letter-spacing:.18em;text-shadow:0 0 20px rgba(168,120,32,.6);margin-bottom:4px;}
+.result-rank.silver{color:#C0C8D0;text-shadow:0 0 20px rgba(192,200,208,.5);}
+.result-sub{font-family:var(--ff-serif);color:#D4C8B0;font-size:12px;letter-spacing:.06em;}
+.result-body{padding:20px 24px;}
+.result-rounds{margin-bottom:18px;}
+.result-round-row{display:grid;grid-template-columns:60px 1fr 80px 80px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(212,176,96,.18);font-size:12px;color:#E8DCB8;}
+.result-round-row:last-child{border-bottom:none;}
+.result-round-num{font-family:var(--ff-deco);font-size:11px;color:var(--gold-dim);letter-spacing:.12em;}
+.result-round-opp{font-size:12px;}
+.result-round-opp .opp-house{color:var(--gold-dim);font-size:10px;}
+.result-round-time{font-family:var(--ff-mono);color:var(--text-dim);font-size:11px;text-align:right;}
+.result-round-score{font-family:var(--ff-mono);color:var(--gold);font-weight:700;text-align:right;}
+.result-icon-w{display:inline-block;color:var(--green);font-weight:700;}
+.result-icon-l{display:inline-block;color:var(--red);font-weight:700;}
+.result-total{background:rgba(168,120,32,.12);border:1px solid var(--gold-border);border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.result-total-lbl{font-family:var(--ff-deco);font-size:11px;color:var(--gold-dim);letter-spacing:.16em;}
+.result-total-val{font-family:var(--ff-mono);font-size:24px;font-weight:700;color:var(--gold);text-shadow:0 0 12px rgba(168,120,32,.4);}
+.result-rewards{margin-bottom:6px;}
+.result-rewards-lbl{font-family:var(--ff-deco);font-size:10px;color:var(--gold-dim);letter-spacing:.16em;margin-bottom:8px;}
+.result-rewards-grid{display:flex;gap:8px;}
+.result-reward{flex:1;background:rgba(168,120,32,.1);border:1px solid var(--gold-border);border-radius:6px;padding:10px;text-align:center;color:#E8DCB8;}
+.result-reward-icon{font-size:20px;margin-bottom:4px;color:var(--gold-dim);}
+.result-reward-qty{font-family:var(--ff-mono);font-size:10.5px;color:#FAC775;font-weight:600;}
+.result-buttons{padding:14px 24px;background:rgba(0,0,0,.3);border-top:1px solid rgba(212,176,96,.2);display:flex;gap:8px;}
+.marker{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;}
+.marker.new{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.marker.exist{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.marker.mod{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);}
+@media (max-width:720px){
+  .pane{padding:24px 20px 60px;}
+  .doc-header{padding:16px 20px 0;}
+  .round-grid,.house-grid{grid-template-columns:1fr;}
+  .sb-cut{grid-template-columns:50px 56px 1fr;}
+  .sb-cut .sb-cell:nth-child(4),.sb-cut .sb-cell:nth-child(5){display:none;}
+  .hist-row{grid-template-columns:48px 80px 64px 1fr;}
+}
+</style>
+<div class="doc-header">
+  <div class="header-top">
+    <span class="doc-season">Season 1 · Asia Build</span>
+    <span class="doc-title">[S1] 북부 기수 결투 축제 — 구현 기획서</span>
+    <div class="doc-meta">
+      <span class="meta-tag">필드 파트</span>
+      <span class="meta-tag">박찬현</span>
+      <span class="meta-tag">2026.05.03</span>
+      <span class="meta-tag draft">DRAFT</span>
+      <span class="meta-tag ver">v0.1.8</span>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="t01"><span class="tab-snum">S-01</span>개요</button>
+    <button class="tab-btn" data-tab="t02"><span class="tab-snum">S-02</span>진행 흐름</button>
+    <button class="tab-btn" data-tab="t03"><span class="tab-snum">S-03</span>콘텐츠 시작</button>
+    <button class="tab-btn" data-tab="t04"><span class="tab-snum">S-04</span>라운드 진행</button>
+    <button class="tab-btn" data-tab="t05"><span class="tab-snum">S-05</span>종료 & 예외 처리</button>
+    <button class="tab-btn" data-tab="t06"><span class="tab-snum">S-06</span>UX/UI 플로우</button>
+    <button class="tab-btn" data-tab="t07"><span class="tab-snum">S-07</span>시퀀스 스토리보드</button>
+    <button class="tab-btn" data-tab="t08"><span class="tab-snum">S-08</span>구현 사항</button>
+    <button class="tab-btn" data-tab="t09"><span class="tab-snum">S-09</span>리소스 & 협업</button>
+  </div>
+</div>
+
+
+<!-- ═══════ S-01 개요 ═══════ -->
+<div class="tab-content active" id="t01">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-01 · OVERVIEW</div>
+  <div class="sec-title">개요 & 변경 이력</div>
+  <div class="sec-desc">PC 외형 NPC와의 1:1 결투를 통한 기수 가문 명예 경쟁 콘텐츠. 시즌1 마상창시합 이연에 따른 신규 콘텐츠 슬롯 / 점수 비중 약 10% 흡수.</div>
+</div>
+
+<div class="sub-hd">기획 의도</div>
+<div class="card-grid">
+  <div class="ic">
+    <div class="ic-lbl">콘텐츠 컨셉</div>
+    <div class="ic-val">PC 외형 NPC와의 1:1 결투를 통한 <strong>기수 가문 명예 경쟁</strong></div>
+  </div>
+  <div class="ic">
+    <div class="ic-lbl">출현 방식</div>
+    <div class="ic-val">권역 이벤트 기반 <strong>일일 출현</strong></div>
+  </div>
+  <div class="ic">
+    <div class="ic-lbl">슬롯 흡수</div>
+    <div class="ic-val">시즌1 마상창시합 이연 → 신규 콘텐츠 슬롯 / 점수 비중 <strong class="gd">약 10%</strong></div>
+  </div>
+</div>
+
+<div class="sub-hd">개발 방향</div>
+<ul>
+<li><strong>1인 단독 입장 멀티 인스턴스 콘텐츠</strong> (1:1 PvE)</li>
+<li>회색늑대부족 보스전 투기장 권역 재활용</li>
+<li>기억의 제단 PC 외형 NPC AI 고도화 → 1:1 결투용 확장</li>
+<li>권역 이벤트 시스템 (<code>MultiEvent.Tb</code>) 활용 — 습격방어전과 동일</li>
+</ul>
+
+<div class="sub-hd">콘텐츠 위상</div>
+<div class="cl cl-g">
+<div class="cl-lbl">positioning</div>
+멀티 콘텐츠가 아닌 <strong>일일 단독 도전 콘텐츠</strong> (싱글 입장 / 멀티 인스턴스 월드).<br>
+보상 중요도는 멀티 이벤트(습격방어전)와 동급이며 <strong>콘텐츠 티켓 풀을 공유</strong>한다.<br>
+<strong>시즌 효과 적용 콘텐츠</strong> — 시즌1 효과 영향을 받음 (모든 라운드 NPC에 적용).
+</div>
+
+<div class="sub-hd-2">본 문서 범위</div>
+<p>본 문서는 <strong>결투 축제 단일 콘텐츠 구현</strong>만 다룬다. 권역 이벤트 시스템 자체의 구조는 습격방어전 기획서(v3.2.1) 참조.</p>
+
+<div class="sub-hd">변경 이력</div>
+<div class="hist-row head">
+  <div class="hist-cell">버전</div>
+  <div class="hist-cell">작성일</div>
+  <div class="hist-cell">작성자</div>
+  <div class="hist-cell">변경 사항</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">초안 작성. 컨셉 기획서 v0.1.4 기반</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.1</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">1차 검토 반영. 해금 조건 단순화, 클래스 라인업 정정, 기수 가문 명칭 통일, 회색늑대부족 챔피언 처리 정의, 회복 인터벌 → 버퍼 시간, 라운드 패배 시 회복 룰 정의</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.2</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">2차 검토 반영. 시즌 효과 적용 명시, 테이블 구조 확정, 환경 데이터레이어 제작 내용 기입, QuestTaskType Duel 신규 제작</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.3</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">3차 검토 반영. 시즌 효과 미정 처리, 효과 적용 범위를 모든 라운드 NPC로 확정</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.4</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">4차 검토 반영. DuelChampion 통합 참조, UX/UI 플로우 신규 추가, 시퀀스 입장/종료 2종 정리</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.5</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">5차 검토 반영. 종료 시퀀스 제거 + 라운드별 도발 시퀀스 추가, Duel TaskType 세부 파라미터 정의 + 라운드별 Task 분리</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.6</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">6차 검토 반영. 데이터 중복 제거, MP 제거, 입장 시퀀스 중복 제거, Const.Tb 제거, 점수 계산 흐름 명확화</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.7</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">7차 검토 반영. 매칭 구조 단순화 — DuelMatching.Tb 제거, Duel.Tb의 Round1·Round2·Round3 ChampionGroupId 컬럼 통일, 2·3라운드 가문 필터링은 서버 런타임 로직으로 처리</div>
+</div>
+<div class="hist-row">
+  <div class="hist-cell hist-ver">v0.1.8</div>
+  <div class="hist-cell">2026-05-03</div>
+  <div class="hist-cell">박찬현</div>
+  <div class="hist-cell">8차 검토 반영. 5장 종료 섹션에 비정상 종료 예외 처리 정책 추가 (예외 상황별 처리 / 진행 결과 보존 / 티켓 소모 시점 정책)</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-02 진행 흐름 ═══════ -->
+<div class="tab-content" id="t02">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-02 · CONTENT FLOW</div>
+  <div class="sec-title">콘텐츠 진행 흐름</div>
+  <div class="sec-desc">해금 조건부터 시작 예고, 입장, 사전 처리까지의 흐름.</div>
+</div>
+
+<div class="sub-hd">전체 진행 흐름</div>
+<div class="ascii-flow">0. 해금 조건  →  1. 시작 예고  →  2. 콘텐츠 참여  →  3. 콘텐츠 시작  →  4. 라운드 진행 (1R / 2R / 3R)  →  5. 종료</div>
+
+<div class="sub-hd">0 · 해금 조건</div>
+<div class="cl cl-g">
+<div class="cl-lbl">unlock condition</div>
+<strong>윈터펠 메인 퀘스트 완료</strong> (시즌 가문 선택 완료 + 회색늑대부족 보스 스텔 격파 포함).<br>
+윈터펠 메인 퀘스트 완료 시점에서 시즌 가문 선택과 스텔 격파가 모두 충족되므로, 본 콘텐츠 해금 조건은 윈터펠 메인 퀘스트 완료 단일 조건으로 통합한다.
+</div>
+
+<div class="sub-hd">1 · 시작 예고</div>
+
+<div class="sub-hd-2">예고 시점</div>
+<ul>
+<li>콘텐츠 시작 <strong>10분 전</strong>, 시스템 메시지 출력</li>
+<li>해금 조건 만족 플레이어에게만 노출</li>
+</ul>
+
+<div class="sub-hd-2">시스템 메시지</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:42%;">키</th><th>값</th></tr></thead>
+<tbody>
+<tr><td><code>BROADCAST_CHAT_DUEL_FESTIVAL_READY</code></td><td>잠시 후, 회색늑대부족 투기장에서 [북부 기수 결투 축제]가 시작됩니다.</td></tr>
+<tr><td><code>BROADCAST_CHAT_DUEL_FESTIVAL_SPAWN</code></td><td>회색늑대부족이 [북부 기수 결투 축제] 도전자를 부르고 있습니다.</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">월드맵 표시</div>
+<ul>
+<li>회색늑대부족 투기장 권역에 결투 축제 마커 표시</li>
+<li>월드맵 UI 좌측 하단에 별도 마커 표시 (월드보스 드로곤 / 습격방어전 동일 룰)</li>
+<li>콘텐츠 종료까지 남은 시간 표시</li>
+</ul>
+
+<div class="sub-hd">2 · 콘텐츠 참여</div>
+
+<div class="sub-hd-2">입장 방법</div>
+<div class="card-grid">
+  <div class="ic">
+    <div class="ic-lbl">방법 A</div>
+    <div class="ic-val">월드맵에서 결투 축제 마커 클릭 → 즉시 콘텐츠 참여 UI</div>
+  </div>
+  <div class="ic">
+    <div class="ic-lbl">방법 B</div>
+    <div class="ic-val">회색늑대부족 투기장 권역 진입 시 퀘스트 패널에서 콘텐츠 참여 여부 확인</div>
+  </div>
+</div>
+
+<div class="sub-hd-2">매칭 방식</div>
+<ul>
+<li><strong>단순 큐 매칭</strong> (난입 매칭 X)</li>
+<li>1인 단독 입장 → 자기 전용 멀티 인스턴스 월드 생성</li>
+</ul>
+
+<div class="sub-hd-2">콘텐츠 진입 시 사전 처리</div>
+<p>콘텐츠 진입 시점에 다음 처리가 한 번에 수행된다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:80px;">단계</th><th>처리 내용</th></tr></thead>
+<tbody>
+<tr><td class="td-c"><strong>1</strong></td><td>환경 데이터레이어 활성화</td></tr>
+<tr><td class="td-c"><strong>2</strong></td><td>멀티 퀘스트 수주 (3라운드 Task 동시 등록)</td></tr>
+<tr><td class="td-c"><strong>3</strong></td><td><strong>2·3라운드 매칭 가문 사전 결정</strong> — 플레이어 기수 가문 외 2개 가문 중 무작위 순서 배치 (서버 로직 기반)</td></tr>
+<tr><td class="td-c"><strong>4</strong></td><td>입장 시퀀스 재생</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">진입 시퀀스</div>
+<ul>
+<li>입장 시 <code>Sequence_DuelFestival_Entry</code> 재생 (<code>MultiEvent.Tb &gt; Sequence</code> 컬럼에서 지정)</li>
+<li>스킵 가능 (S-07 시퀀스 스토리보드 참조)</li>
+</ul>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-03 콘텐츠 시작 ═══════ -->
+<div class="tab-content" id="t03">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-03 · CONTENT START</div>
+  <div class="sec-title">콘텐츠 시작</div>
+  <div class="sec-desc">환경 데이터레이어, 시즌 효과 적용, 멀티 퀘스트 수주, 라운드 구성.</div>
+</div>
+
+<div class="sub-hd">환경 데이터레이어 — <code>DataLayer_DuelFestival_Active</code></div>
+
+<div class="sub-hd-2">적용 범위</div>
+<ul>
+<li>회색늑대부족 투기장 권역 (기존 보스전 투기장 레벨 재활용)</li>
+</ul>
+
+<div class="sub-hd-2">기존 자산 활용 (배치 / 꾸밈 작업)</div>
+<p>대부분의 환경 액터와 깃발 텍스처는 기존 자산이 존재하므로, 본 콘텐츠 제작은 <strong>기존 액터를 배치·꾸미는 작업</strong>으로 진행한다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:120px;">분류</th><th style="width:180px;">항목</th><th>상세</th></tr></thead>
+<tbody>
+<tr><td>환경 액터</td><td>기수 가문 깃발 3종</td><td>엄버 · 혼우드 · 맨덜리 깃발. 투기장 둘레에 게양 (기존 깃발 텍스처 활용)</td></tr>
+<tr><td>환경 액터</td><td>횃불</td><td>투기장 외곽 라인을 따라 배치 · 점등 (기존 횃불 액터 활용)</td></tr>
+<tr><td>환경 액터</td><td>관중 NPC</td><td>비전투 NPC. 투기장 외곽 관중석 또는 가장자리 배치. 가벼운 환호 모션 (기존 관중 NPC 활용)</td></tr>
+<tr><td>환경 액터</td><td>축제 장식</td><td>가문 문장 깃발, 천막, 종교적 토템(회색늑대부족 상징) 등 (기존 프랍 활용)</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">신규 제작 항목</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:120px;">분류</th><th style="width:180px;">항목</th><th>상세</th></tr></thead>
+<tbody>
+<tr><td>사운드</td><td>축제 BGM</td><td>콘텐츠 진행 중 전용 BGM</td></tr>
+<tr><td>사운드</td><td>관중 함성 SFX</td><td>라운드 시작·승리 시점 환호 효과음</td></tr>
+<tr><td>라이팅</td><td>시간대 라이팅 변환</td><td>결투 축제 활성화 시간대 (예: 18·22시)에 맞춘 노을·야간 라이팅</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">데이터레이어 활성화 룰</div>
+<ul>
+<li><code>MultiEvent.Tb &gt; ActivateDataLayer</code>: 콘텐츠 진입 시 활성화 → 종료 시 비활성화</li>
+<li>기존 회색늑대부족 보스전 투기장 데이터레이어와 충돌 없도록 별도 레이어로 운용</li>
+</ul>
+
+<div class="sub-hd">시즌 효과 적용</div>
+<p>본 콘텐츠는 <strong>시즌 효과 적용 콘텐츠</strong>다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:200px;">항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>효과 적용 대상</td><td><strong>모든 라운드 NPC</strong> (1라운드 회색늑대부족 엘리트 + 2/3라운드 기수 가문 챔피언)</td></tr>
+<tr><td>효과 발동 룰</td><td>월드 기반 시즌 효과 적용</td></tr>
+</tbody>
+</table></div>
+
+<div class="cl cl-a">
+<div class="cl-lbl">시즌1 효과 미정</div>
+시즌1 효과 기획이 완전히 완료되지 않은 시점이므로 본 기획서에는 적용 여부와 적용 범위까지만 명시. 효과 종류·발동 조건·해제 조건 등 세부 룰은 <strong>기획 확정 이후 본 기획서에 추가 반영</strong>.
+</div>
+
+<div class="sub-hd">멀티 퀘스트 수주</div>
+<ul>
+<li><code>IsSoloQuest = 0</code> 멀티 퀘스트 (단독 입장이지만 멀티 인스턴스 월드 사용)</li>
+<li>퀘스트 타입은 기존 <code>MultiEvent</code> 활용</li>
+<li>본 콘텐츠는 <strong>태스크 타입에서 신규 처리</strong> (S-08 구현 사항 참조)</li>
+</ul>
+
+<div class="sub-hd">라운드 구성</div>
+<p>콘텐츠 진행은 3라운드 토너먼트. <strong>각 라운드는 독립된 'Duel' EQuestTaskType으로 분리</strong>.</p>
+
+<div class="round-grid">
+  <div class="round-card r1">
+    <div class="rc-num">ROUND 01</div>
+    <div class="rc-name">자격 검증</div>
+    <div class="rc-detail">회색늑대부족 엘리트 챔피언 처치<br><br>풀 NPC AI / 신규 행동 트리 작업 없음</div>
+    <div class="rc-meta">
+      <span class="rc-chip score">100점</span>
+      <span class="rc-chip pool">Duel TaskType</span>
+    </div>
+  </div>
+  <div class="round-card r2">
+    <div class="rc-num">ROUND 02</div>
+    <div class="rc-name">기수 가문 결투</div>
+    <div class="rc-detail">기수 가문 챔피언 처치<br><br>플레이어 가문 외 무작위 1개 가문</div>
+    <div class="rc-meta">
+      <span class="rc-chip score">200점</span>
+      <span class="rc-chip pool">Duel TaskType</span>
+    </div>
+  </div>
+  <div class="round-card r3">
+    <div class="rc-num">ROUND 03</div>
+    <div class="rc-name">최종 결투</div>
+    <div class="rc-detail">기수 가문 챔피언 처치<br><br>플레이어 가문 + 2R 가문 외 1개 가문</div>
+    <div class="rc-meta">
+      <span class="rc-chip score">300점</span>
+      <span class="rc-chip pool">Duel TaskType</span>
+    </div>
+  </div>
+</div>
+
+<div class="cl cl-b">
+<div class="cl-lbl">round structure</div>
+라운드 사이 버퍼 시간은 <strong>별도 Task로 분리하지 않고</strong>, 각 Duel Task의 시작 시점 정비 구간으로 통합 처리한다.
+</div>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-04 라운드 진행 ═══════ -->
+<div class="tab-content" id="t04">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-04 · ROUND PROGRESSION</div>
+  <div class="sec-title">라운드 진행</div>
+  <div class="sec-desc">챔피언 NPC 풀 / 매칭 룰 / 회색늑대부족 챔피언 / 기수 가문 챔피언 AI / 진행 룰 / 점수 산정.</div>
+</div>
+
+<div class="sub-hd">4.1 · 챔피언 NPC 풀</div>
+
+<div class="sub-hd-2">외형 풀 — 18종 (2/3라운드용)</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>기수 가문</th><th>클래스</th><th>성별</th><th class="td-c">합계</th></tr></thead>
+<tbody>
+<tr><td>엄버 / 혼우드 / 맨덜리</td><td>용병 / 기사 / 암살자</td><td>남 / 여</td><td class="td-c"><strong class="" style="color:var(--gold)">3 × 3 × 2 = 18종</strong></td></tr>
+</tbody>
+</table></div>
+
+<div class="house-grid">
+  <div class="hc umb">
+    <div class="hc-name">엄버 (라스트 허스)</div>
+    <div class="hc-line">기수 가문 #1<br>코스튬: 적+갈색 계열<br>2/3R 매칭 풀에 6종 (성별 2 × 클래스 3)</div>
+  </div>
+  <div class="hc hrn">
+    <div class="hc-name">혼우드 (혼우드 숲)</div>
+    <div class="hc-line">기수 가문 #2<br>코스튬: 갈+검정 계열<br>2/3R 매칭 풀에 6종 (성별 2 × 클래스 3)</div>
+  </div>
+  <div class="hc mnd">
+    <div class="hc-name">맨덜리 (화이트하버)</div>
+    <div class="hc-line">기수 가문 #3<br>코스튬: 청록+은색 계열<br>2/3R 매칭 풀에 6종 (성별 2 × 클래스 3)</div>
+  </div>
+</div>
+
+<div class="sub-hd-2">코스튬 적용</div>
+<ul>
+<li>각 챔피언은 해당 기수 가문의 시즌 코스튬을 착용</li>
+</ul>
+
+<div class="sub-hd-2">1라운드 회색늑대부족 NPC 풀</div>
+<ul>
+<li>기존 회색늑대부족 엘리트 NPC 풀에서 무작위 1종 선출</li>
+<li>풀 범위 · NPC 종류는 운영 협의</li>
+</ul>
+
+<div class="cl cl-g">
+모든 라운드 NPC는 <code>Npc.Tb</code> 데이터를 참조하며, 결투 챔피언 매핑은 <code>DuelChampion.Tb</code>에서 통합 관리한다 (S-08 구현 사항 참조).
+</div>
+
+<div class="sub-hd">4.2 · 라운드별 매칭 룰</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:80px;">라운드</th><th style="width:30%;">매칭 풀</th><th>선출 방식</th></tr></thead>
+<tbody>
+<tr><td><strong>1라운드</strong></td><td><code>Round1ChampionGroupId</code><br>(회색늑대부족 엘리트 풀)</td><td>그룹 내 무작위 1종 선출</td></tr>
+<tr><td><strong>2라운드</strong></td><td><code>Round2ChampionGroupId</code><br>(3개 가문 통합 풀)</td><td>플레이어 기수 가문 제외 → 나머지 2개 가문 중 무작위 1개 가문 선택 → 해당 가문 NPC 6종 중 무작위 1종 선출</td></tr>
+<tr><td><strong>3라운드</strong></td><td><code>Round3ChampionGroupId</code><br>(3개 가문 통합 풀)</td><td>플레이어 기수 가문 + 2라운드 선출 가문 제외 → 남은 1개 가문 NPC 6종 중 무작위 1종 선출</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">자기 기수 가문 제외 룰 시각화</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>플레이어 기수 가문</th><th>2라운드 후보 가문</th><th>3라운드 후보 가문</th></tr></thead>
+<tbody>
+<tr><td><strong>엄버</strong></td><td>혼우드 또는 맨덜리</td><td>2라운드와 다른 쪽</td></tr>
+<tr><td><strong>혼우드</strong></td><td>엄버 또는 맨덜리</td><td>2라운드와 다른 쪽</td></tr>
+<tr><td><strong>맨덜리</strong></td><td>엄버 또는 혼우드</td><td>2라운드와 다른 쪽</td></tr>
+</tbody>
+</table></div>
+
+<div class="cl cl-b">
+이 룰은 <strong>별도 매칭 테이블이 아니라 서버 런타임 로직에서 처리</strong>된다. PC가 별도로 선택한 오리지널 가문(PC 가문)은 매칭 룰에 영향 주지 않으며, 매칭은 시즌 기수 가문 선택 기준으로만 작동.
+</div>
+
+<div class="sub-hd">4.3 · 회색늑대부족 챔피언 (1라운드)</div>
+<ul>
+<li>회색늑대부족 엘리트 NPC 풀만 활용 (보스 NPC 제외)</li>
+<li>매 도전마다 풀 내에서 무작위 스폰</li>
+<li>외형 · AI · 스킬셋 모두 기존 <code>Npc.Tb</code> 데이터 그대로 사용</li>
+<li>별도 PC형 행동 트리 작업 없음</li>
+<li>시즌 효과 적용</li>
+</ul>
+
+<div class="sub-hd">4.4 · 기수 가문 챔피언 AI (2/3라운드)</div>
+<ul>
+<li>외형: PC 모델 + 기수 가문 코스튬 (4.1)</li>
+<li>AI 행동: 클래스 3종(용병 · 기사 · 암살자) 기반 PC형 스킬셋 (패링 · 회피 · 원거리 공격)</li>
+<li>행동 트리: 클래스당 1종 = 총 3종</li>
+<li>외형 · AI · 스킬셋 모두 기존 <code>Npc.Tb</code> 데이터 그대로 사용</li>
+<li>시즌 효과 적용</li>
+</ul>
+
+<div class="sub-hd">4.5 · NPC 스케일링</div>
+<ul>
+<li>챔피언 NPC 레벨 · 스탯은 플레이어 월드 레벨에 자동 스케일링 (기존 NPC 스케일링 시스템 활용)</li>
+</ul>
+
+<div class="sub-hd">4.6 · 라운드 진행 룰</div>
+
+<div class="two-col">
+  <div>
+    <div class="sub-hd-2">라운드 승리 조건</div>
+    <ul><li>챔피언 NPC HP 0 도달</li></ul>
+
+    <div class="sub-hd-2">라운드 패배 조건</div>
+    <ul>
+      <li>플레이어 사망 (사망 시 라운드 패배 처리, 리스폰 없음)</li>
+      <li>라운드 제한 시간 만료</li>
+    </ul>
+  </div>
+  <div>
+    <div class="sub-hd-2">라운드 패배 처리</div>
+    <ul>
+      <li>패배해도 다음 라운드 진행 가능</li>
+      <li>패배 라운드는 점수 0점 처리</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sub-hd-2">라운드 사이 HP 회복 룰</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상황</th><th>다음 라운드 시작 HP</th></tr></thead>
+<tbody>
+<tr><td>라운드 패배 (사망 또는 시간 만료)</td><td><strong>100%</strong> (풀 회복)</td></tr>
+<tr><td>라운드 승리</td><td><strong>N%</strong> (기본값 50%, 협의)</td></tr>
+</tbody>
+</table></div>
+<p>회복률은 <code>Duel.Tb</code>에서 콘텐츠 단위로 관리.</p>
+
+<div class="sub-hd-2">사용 제한</div>
+<p>콘텐츠 진행 중 다음 항목은 <strong>사용 불가</strong>:</p>
+<ul>
+<li>회복 물약 (HP 포션)</li>
+<li>모든 소모품 (음식, 버프 아이템 등)</li>
+</ul>
+<div class="cl cl-g">
+1:1 결투의 동등한 교전 환경 보장. 회복은 라운드 사이 자동 회복으로만 가능. 던전 진입 시 인벤토리 소모품 사용 제한 처리는 <strong>기존 장벽너머 원정과 동일 룰</strong>.
+</div>
+
+<div class="sub-hd">4.7 · 콘텐츠 퇴장</div>
+<ul>
+<li>외곽 FX 장막으로 이탈 차단 (습격방어전 동일 룰)</li>
+<li>UI 나가기 버튼으로 강제 퇴장 가능</li>
+<li>강제 퇴장 시 진행 점수 0 처리</li>
+</ul>
+
+<div class="sub-hd">4.8 · 점수 산정</div>
+
+<div class="sub-hd-2">공식</div>
+<div class="formula">
+<span class="var">최종 점수</span>     = 월드레벨 가중치 × Σ(라운드별 점수)
+<span class="var">라운드별 점수</span>  = 승리 시 (베이스 점수 + 시간 보너스), 패배 시 0
+<span class="var">시간 보너스</span>    = max(0, 제한시간 - 소요시간) × 시간 보너스 계수
+<span class="var">월드레벨 가중치</span> = 1 + (WL × 월드레벨 가중치 계수)
+</div>
+
+<div class="sub-hd-2">변수 위치</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>변수</th><th>관리 위치</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>라운드 베이스 점수</td><td><code>QuestTask.Tb &gt; Param</code></td><td>라운드별 차등 (1R: 100 / 2R: 200 / 3R: 300)</td></tr>
+<tr><td>라운드 제한 시간</td><td><code>Duel.Tb &gt; RoundTimeLimit</code></td><td>콘텐츠 단위 공통 (180초)</td></tr>
+<tr><td>시간 보너스 계수</td><td><code>Duel.Tb &gt; TimeBonusCoef</code></td><td>콘텐츠 단위 공통 (1점/초)</td></tr>
+<tr><td>월드레벨 가중치 계수</td><td><code>Duel.Tb &gt; WlWeightCoef</code></td><td>콘텐츠 단위 공통 (0.1)</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">점수 계산 주체</div>
+<ul>
+<li><strong>라운드 점수 계산</strong>: Duel 콘텐츠 모듈이 라운드 종료 시 계산</li>
+<li><strong>최종 점수 계산</strong>: 3라운드 종료 시 누적 + 월드레벨 가중치 적용</li>
+</ul>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-05 종료 & 예외 처리 ═══════ -->
+<div class="tab-content" id="t05">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-05 · TERMINATION & EXCEPTIONS</div>
+  <div class="sec-title">종료 & 예외 처리</div>
+  <div class="sec-desc">정상 종료 처리 / 결과 화면 / 보상 정책 / 비정상 종료 예외 처리.</div>
+</div>
+
+<div class="sub-hd">종료 트리거</div>
+<ul>
+<li>3라운드 모두 완료 (승/패 무관) → <strong>정상 종료</strong></li>
+<li>1·2라운드에서 강제 퇴장 → <strong>비정상 종료</strong> (점수 0)</li>
+</ul>
+
+<div class="sub-hd">종료 처리</div>
+<ul>
+<li><strong>별도 종료 시퀀스 없음</strong>. 3라운드 결과 확정 직후 결과 화면(UI)으로 즉시 전환</li>
+<li>결과 분기는 결과 화면 UI에서 누적 점수와 라운드별 결과로 처리</li>
+</ul>
+
+<div class="sub-hd">결과 화면</div>
+<div class="sub-hd-2">표시 항목</div>
+<ul>
+<li>라운드별 승/패 표시</li>
+<li>라운드별 소요 시간</li>
+<li>누적 점수</li>
+<li>클리어 등급 (<code>MultiEvent.Tb &gt; Rank1/Rank2/Rank3</code> 활용)</li>
+<li>보상 획득</li>
+</ul>
+
+<div class="sub-hd">보상 정책</div>
+<ul>
+<li>콘텐츠 티켓 (<code>ContentsChance</code>) 소모 시 보상 지급</li>
+<li>티켓 종류: 멀티 이벤트 콘텐츠 티켓 (습격방어전 공유)</li>
+<li>일일 1회 무료 충전, 주 7회 누적</li>
+<li>클리어 시 즉시 소모 (사용 여부 묻지 않음 — 습격방어전 동일)</li>
+</ul>
+
+<div class="sub-hd">예외 처리 — 비정상 종료</div>
+<div class="cl cl-r">
+<div class="cl-lbl">policy design</div>
+콘텐츠 진행 중 서버·클라이언트 측 비정상 상황 발생 시 처리 룰. 본 정책은 <strong>진짜 사고 케이스의 플레이어 보호</strong>와 <strong>의도적 강제 종료를 통한 어뷰징 차단</strong>을 동시에 달성하기 위해 <strong>티켓 미소모 + 세션 잠금 + 진행 결과 보존</strong>의 조합으로 설계.
+</div>
+
+<div class="sub-hd-2">예외 상황별 처리</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:32%;">상황</th><th>진행 결과 보존</th><th style="width:24%;">보상 / 점수</th></tr></thead>
+<tbody>
+<tr><td>입장 시퀀스 진행 중 단절</td><td>1라운드 시작 전 → 재진입 시 처음부터 (티켓 미소모)</td><td>보상 없음</td></tr>
+<tr><td>라운드 진행 중 단절 (네트워크 / 클라 크래시)</td><td>자동 리커넥트 시도 → 마지막 완료 라운드 다음부터 재개</td><td>진행 점수 유지</td></tr>
+<tr><td>자동 리커넥트 실패 (제한 시간 초과)</td><td>콘텐츠 강제 종료</td><td>진행 라운드까지 점수 산정</td></tr>
+<tr><td>클라이언트 강제 종료 (앱 종료 / 강제 로그아웃)</td><td>재접속 시 마지막 완료 라운드 다음부터 재개</td><td>진행 점수 유지</td></tr>
+<tr><td>라운드 사이 버퍼 시간에 단절</td><td>다음 라운드 시작 시점부터 재개</td><td>직전 라운드 결과 유지</td></tr>
+<tr><td>UI 나가기 버튼으로 강제 퇴장</td><td>콘텐츠 강제 종료 (4.7 룰)</td><td>진행 점수 0 처리 (의도적 포기)</td></tr>
+<tr><td>콘텐츠 활성화 시간 만료 (진행 중 시간 초과)</td><td>현재 진행 중인 라운드까지 종료 처리</td><td>진행 라운드까지 점수 산정</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">진행 결과 보존 정책</div>
+<p>비정상 종료 시 라운드 결과는 라운드 종료 즉시 서버에 기록되어 보존된다. 재진입 시 <strong>마지막 완료 라운드 다음부터 재개</strong>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:38%;">라운드 진행 상태</th><th>재진입 처리</th></tr></thead>
+<tbody>
+<tr><td>1라운드 미완료 단절</td><td>1라운드부터 재시작</td></tr>
+<tr><td>1라운드 완료 후 단절</td><td>2라운드부터 재시작</td></tr>
+<tr><td>2라운드 완료 후 단절</td><td>3라운드부터 재시작</td></tr>
+<tr><td>3라운드 완료 후 결과 화면 진입 전 단절</td><td>결과 화면 복원</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">콘텐츠 티켓 소모 시점 정책</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>종료 유형</th><th>티켓 소모</th></tr></thead>
+<tbody>
+<tr><td>정상 종료 (3라운드 완료 후 보상 수령)</td><td><span class="b b-ok">소모</span></td></tr>
+<tr><td>비정상 종료 (디스커넥트, 크래시, 강제 종료)</td><td><span class="b b-c">미소모</span> (재진입 시 같은 조합으로 재개)</td></tr>
+<tr><td>UI 나가기 버튼 강제 퇴장</td><td><span class="b b-c">미소모</span> (재진입 시 같은 조합으로 재개)</td></tr>
+<tr><td>콘텐츠 활성화 시간 만료</td><td><span class="b b-ok">소모</span> (진행 결과에 따라 보상 수령 시점)</td></tr>
+</tbody>
+</table></div>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-06 UX/UI 플로우 ═══════ -->
+<div class="tab-content" id="t06">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-06 · UX/UI FLOW</div>
+  <div class="sec-title">UX/UI 플로우</div>
+  <div class="sec-desc">전체 동선 다이어그램 / 콘텐츠 진입 전 UI / 인게임 HUD / 결과 화면 / UI 작업 항목.</div>
+</div>
+
+<div class="sub-hd">6.1 · 전체 동선 다이어그램</div>
+<div class="ascii-flow">[월드 인게임]
+    │
+    │ ① 시작 예고 시스템 메시지 (D-10분)
+    │ ② 월드맵 마커 표시
+    ▼
+[월드맵 UI]
+    │ ③ 결투 축제 마커 클릭
+    ▼
+[참여 확인 패널]
+    │ ④ 참여 / 거절 선택
+    ▼
+[큐 매칭 로딩]
+    │ ⑤ 매칭 완료 → 멀티 인스턴스 월드 생성
+    │ ⑥ 사전 처리 (2·3라운드 가문 결정 → 세션 메모리 보유)
+    ▼
+[입장 시퀀스 — Sequence_DuelFestival_Entry]
+    │ ⑦ 스킵 가능
+    ▼
+[1라운드 도발 시퀀스 → 1라운드 결투 → 결과 확정]
+    ▼
+[2라운드 도발 시퀀스 → 2라운드 결투 → 결과 확정]
+    ▼
+[3라운드 도발 시퀀스 → 3라운드 결투]
+    ▼
+[결과 화면]
+    │ ⑧ 라운드별 결과 + 누적 점수 + 등급 표시
+    │ ⑨ 보상 수령 → ContentsChance 즉시 소모
+    ▼
+[월드 복귀]</div>
+
+<div class="sub-hd">6.2 · 콘텐츠 진입 전 UI</div>
+
+<div class="sub-hd-2">시작 예고 알림 (월드맵)</div>
+<ul>
+<li>월드맵 진입 시 회색늑대부족 투기장 권역에 결투 축제 마커 노출</li>
+<li>월드맵 UI 좌측 하단에 별도 마커 + 콘텐츠 종료까지 남은 시간 표시</li>
+</ul>
+
+<div class="mock-wrap">
+  <div class="mock-cap">월드맵 마커 시안</div>
+  <div class="map-mock">
+    <div class="map-region">NORTH · GREYWOLF ARENA</div>
+    <div class="map-marker-area">
+      <div class="map-pin"></div>
+      <div class="map-marker-info">
+        <div class="map-marker-title">북부 기수 결투 축제</div>
+        <div class="map-marker-time">종료까지 <span class="clock">00:24:18</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-hd-2">참여 확인 패널</div>
+<p>마커 클릭 시 표시되는 콘텐츠 정보 패널. 기존 권역 이벤트(습격방어전) 패널과 동일한 기조로 제작.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:140px;">영역</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>헤더</td><td>콘텐츠 명칭 + 가문 문장 아이콘</td></tr>
+<tr><td>본문</td><td>콘텐츠 설명 / 진행 룰 요약 (3라운드 토너먼트 / 1세션 약 10분)</td></tr>
+<tr><td>보상 미리보기</td><td>클리어 등급별 보상 아이콘</td></tr>
+<tr><td>입장 조건</td><td>잔여 ContentsChance 횟수 / 콘텐츠 유효 시간</td></tr>
+<tr><td>버튼</td><td>[참여] / [거절]</td></tr>
+</tbody>
+</table></div>
+
+<div class="mock-wrap">
+  <div class="mock-cap">참여 확인 패널 시안</div>
+  <div class="panel-mock">
+    <div class="panel-hd">
+      <div class="panel-crest"></div>
+      <div class="panel-title">북부 기수 결투 축제</div>
+    </div>
+    <div class="panel-body">
+      <div class="panel-section">
+        <div class="panel-lbl">콘텐츠 정보</div>
+        <div class="panel-text">기수 가문의 명예를 걸고 1:1 결투를 펼치는 3라운드 토너먼트. 회색늑대부족 엘리트 챔피언과 두 기수 가문 챔피언을 차례로 격파하라.</div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-lbl">진행 룰</div>
+        <div class="panel-text">3라운드 토너먼트 · 1세션 약 10분 · 회복 물약 / 소모품 사용 불가</div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-lbl">보상 미리보기</div>
+        <div class="panel-rewards">
+          <div class="panel-reward-slot">◆</div>
+          <div class="panel-reward-slot">●</div>
+          <div class="panel-reward-slot">★</div>
+          <div class="panel-reward-slot">▲</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-meta-row">
+          <span class="panel-meta-k">잔여 도전 기회</span>
+          <span class="panel-meta-v">1 / 1</span>
+        </div>
+        <div class="panel-meta-row">
+          <span class="panel-meta-k">콘텐츠 유효 시간</span>
+          <span class="panel-meta-v warn">00:24:18</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel-buttons">
+      <div class="btn-mock secondary">거절</div>
+      <div class="btn-mock primary">참여</div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-hd">6.3 · 인게임 HUD</div>
+
+<div class="mock-wrap">
+  <div class="mock-cap">인게임 HUD 시안 — 2라운드 진행 중</div>
+  <div class="hud-mock">
+    <div class="hud-top">
+      <div class="hud-round-ind">
+        <span class="hud-dot done"></span>
+        <span class="hud-dot cur"></span>
+        <span class="hud-dot"></span>
+        <span class="hud-round-lbl">ROUND 2 / 3</span>
+      </div>
+      <div class="hud-timer">02:47</div>
+    </div>
+    <div class="hud-opp">
+      <div class="hud-opp-row">
+        <div class="hud-opp-name">
+          <span class="hud-opp-crest"></span>
+          엄버 가문의 용병
+        </div>
+        <div class="hud-opp-hp">HP 78%</div>
+      </div>
+      <div class="hud-bar"><div class="hud-bar-fill"></div></div>
+    </div>
+    <div class="hud-toast">결투 중에는 회복 물약과 소모품을 사용할 수 없습니다.</div>
+  </div>
+</div>
+
+<div class="sub-hd-2">라운드 인디케이터</div>
+<ul>
+<li>화면 상단 중앙: <code>1 / 3</code> 형식의 현재 라운드 표시</li>
+<li>라운드 진행 상태 시각화 (<code>● ○ ○</code> → <code>✓ ● ○</code> → <code>✓ ✓ ●</code>)</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:120px;">상태 표시</th><th>의미</th></tr></thead>
+<tbody>
+<tr><td class="td-c"><strong>●</strong></td><td>진행 중</td></tr>
+<tr><td class="td-c"><strong>○</strong></td><td>미진행</td></tr>
+<tr><td class="td-c"><strong>✓</strong></td><td>승리</td></tr>
+<tr><td class="td-c"><strong>✗</strong></td><td>패배</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">라운드 타이머</div>
+<ul>
+<li>화면 상단: 라운드 제한 시간 카운트다운 (180초)</li>
+<li>잔여 30초 미만: 색상 변경 (강조)</li>
+</ul>
+
+<div class="sub-hd-2">상대 정보 패널</div>
+<ul>
+<li>화면 상단 (보스 HP 바 위치 동일): 상대 이름 + HP 바 + 가문 문장</li>
+<li>1라운드: 회색늑대부족 엘리트 NPC 이름 + 회색늑대부족 토템 아이콘</li>
+<li>2/3라운드: 챔피언 이름 (예: "엄버 가문의 용병") + 가문 문장</li>
+</ul>
+
+<div class="sub-hd-2">사용 제한 안내</div>
+<ul>
+<li>소모품, 회복약 사용 시도 시 토스트 메시지: <code>결투 중에는 회복 물약과 소모품을 사용할 수 없습니다.</code></li>
+<li>인벤토리 소모품 슬롯 비활성화 표시</li>
+</ul>
+
+<div class="sub-hd">6.4 · 라운드 사이 버퍼 UI</div>
+<p>라운드 사이 버퍼 시간 동안의 화면 처리.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:30%;">단계</th><th>화면 처리</th></tr></thead>
+<tbody>
+<tr><td>라운드 종료 직후</td><td>라운드 결과 텍스트 (<code>{N}라운드 승리</code> / <code>{N}라운드 패배</code>)</td></tr>
+<tr><td>HP 회복 연출</td><td>플레이어 HP 바 게이지 시각적 채워짐 (회복률에 따라)</td></tr>
+<tr><td>다음 라운드 도발 시퀀스 트리거</td><td><code>Sequence_DuelFestival_RoundTaunt</code> 재생</td></tr>
+<tr><td>다음 라운드 시작</td><td>라운드 인디케이터 갱신 + 타이머 리셋</td></tr>
+</tbody>
+</table></div>
+
+<div class="mock-wrap">
+  <div class="mock-cap">라운드 사이 버퍼 화면 시안 — 1라운드 승리 직후</div>
+  <div class="buffer-mock">
+    <div class="buffer-result">ROUND 1 VICTORY</div>
+    <div class="buffer-sub">소요 시간 01:23 · 라운드 점수 +157</div>
+    <div class="buffer-hp-wrap">
+      <div class="buffer-hp-lbl">
+        <span>HP RECOVERY</span>
+        <span>50% → 100%</span>
+      </div>
+      <div class="buffer-hp-bar"><div class="buffer-hp-fill"></div></div>
+    </div>
+    <div class="buffer-next">NEXT ROUND IN <span class="num">3</span></div>
+  </div>
+</div>
+
+<div class="sub-hd">6.5 · 종료 결과 화면</div>
+
+<div class="sub-hd-2">결과 화면 레이아웃</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:140px;">영역</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>헤더</td><td>클리어 등급 (등급제 도입 시 SILVER/GOLD 등)</td></tr>
+<tr><td>라운드별 결과</td><td>1·2·3 라운드 각각 — 승/패 표시 + 소요 시간 + 라운드 점수</td></tr>
+<tr><td>누적 점수</td><td>최종 점수 (월드레벨 가중치 적용 후)</td></tr>
+<tr><td>상대 정보</td><td>라운드별 상대 가문/이름 표기</td></tr>
+<tr><td>보상 영역</td><td>획득 보상 아이콘 + 수량</td></tr>
+<tr><td>버튼</td><td>[보상 받기] → [나가기]</td></tr>
+</tbody>
+</table></div>
+
+<div class="mock-wrap">
+  <div class="mock-cap">결과 화면 시안 — GOLD 등급 클리어</div>
+  <div class="result-mock">
+    <div class="result-hd">
+      <div class="result-rank">GOLD</div>
+      <div class="result-sub">CLEAR</div>
+    </div>
+    <div class="result-body">
+      <div class="result-rounds">
+        <div class="result-round-row">
+          <div class="result-round-num">ROUND 1</div>
+          <div class="result-round-opp">회색늑대부족 엘리트<br><span class="opp-house">GREYWOLF · ELITE</span></div>
+          <div class="result-round-time">01:23 <span class="result-icon-w">✓</span></div>
+          <div class="result-round-score">+157</div>
+        </div>
+        <div class="result-round-row">
+          <div class="result-round-num">ROUND 2</div>
+          <div class="result-round-opp">엄버 가문의 용병<br><span class="opp-house">HOUSE UMBER</span></div>
+          <div class="result-round-time">02:01 <span class="result-icon-w">✓</span></div>
+          <div class="result-round-score">+279</div>
+        </div>
+        <div class="result-round-row">
+          <div class="result-round-num">ROUND 3</div>
+          <div class="result-round-opp">맨덜리 가문의 기사<br><span class="opp-house">HOUSE MANDERLY</span></div>
+          <div class="result-round-time">02:47 <span class="result-icon-w">✓</span></div>
+          <div class="result-round-score">+413</div>
+        </div>
+      </div>
+      <div class="result-total">
+        <div class="result-total-lbl">FINAL SCORE</div>
+        <div class="result-total-val">1,118</div>
+      </div>
+      <div class="result-rewards">
+        <div class="result-rewards-lbl">REWARDS</div>
+        <div class="result-rewards-grid">
+          <div class="result-reward">
+            <div class="result-reward-icon">◆</div>
+            <div class="result-reward-qty">×1</div>
+          </div>
+          <div class="result-reward">
+            <div class="result-reward-icon">●</div>
+            <div class="result-reward-qty">×3</div>
+          </div>
+          <div class="result-reward">
+            <div class="result-reward-icon">★</div>
+            <div class="result-reward-qty">×250</div>
+          </div>
+          <div class="result-reward">
+            <div class="result-reward-icon">▲</div>
+            <div class="result-reward-qty">×1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="result-buttons">
+      <div class="btn-mock secondary">나가기</div>
+      <div class="btn-mock primary">보상 받기</div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-hd-2">보상 수령 흐름</div>
+<ol>
+<li><code>[보상 받기]</code> 버튼 클릭</li>
+<li>ContentsChance 즉시 소모 + 보상 아이콘 획득 연출</li>
+<li><code>[나가기]</code> 버튼으로 월드 복귀</li>
+</ol>
+<div class="cl cl-g">
+기억의 제단 · 심연의 제단과 동일한 보상 수령 룰 적용.
+</div>
+
+<div class="sub-hd">6.6 · UI 신규 작업 항목</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>항목</th><th style="width:120px;">분류</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>결투 축제 참여 확인 패널</td><td><span class="marker new">UI 신규</span></td><td>월드맵 마커 클릭 시 표시</td></tr>
+<tr><td>라운드 인디케이터 HUD</td><td><span class="marker new">UI 신규</span></td><td>인게임 상단 노출</td></tr>
+<tr><td>라운드 타이머 HUD</td><td><span class="marker exist">UI 활용</span></td><td>기존 던전 타이머 자산 활용 가능 여부 검토</td></tr>
+<tr><td>상대 정보 패널 (가문 문장 포함)</td><td><span class="marker new">UI 신규</span></td><td>기존 보스 정보 패널 확장</td></tr>
+<tr><td>사용 제한 토스트</td><td><span class="marker exist">UI 활용</span></td><td>기존 토스트 시스템 활용</td></tr>
+<tr><td>라운드 결과 화면 (3라운드 통합)</td><td><span class="marker new">UI 신규</span></td><td>누적 점수 / 라운드별 결과 표기</td></tr>
+</tbody>
+</table></div>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-07 시퀀스 스토리보드 ═══════ -->
+<div class="tab-content" id="t07">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-07 · SEQUENCE STORYBOARD</div>
+  <div class="sec-title">시퀀스 스토리보드</div>
+  <div class="sec-desc">입장 시퀀스 / 라운드 도발 시퀀스 스토리보드 및 작업 항목.</div>
+</div>
+
+<div class="sub-hd">7.1 · 시퀀스 구성 정리</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:32%;">시퀀스</th><th style="width:30%;">용도</th><th>트리거 시점</th></tr></thead>
+<tbody>
+<tr><td><code>Sequence_DuelFestival_Entry</code></td><td>콘텐츠 입장 시 1회 재생 (도입)</td><td>콘텐츠 진입 직후 (<code>MultiEvent.Tb &gt; Sequence</code> 컬럼에서 지정)</td></tr>
+<tr><td><code>Sequence_DuelFestival_RoundTaunt</code></td><td>매 라운드 시작 시 재생 (도전자 도발 컷)</td><td>각 Duel Task 시작 시점 (<code>Duel.Tb &gt; RoundTauntSequence</code> 컬럼에서 지정)</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd">7.2 · 입장 시퀀스 — <code>Sequence_DuelFestival_Entry</code></div>
+<div class="cl cl-g">
+<div class="cl-lbl">concept</div>
+콘텐츠 입장 시 1회 재생. 결투 축제의 분위기를 형성하고 1라운드 도발 시퀀스로 자연스럽게 연결.
+</div>
+
+<div class="sub-hd-2">스토리보드</div>
+<div class="sb-cut head">
+  <div class="sb-cell cut-num">컷</div>
+  <div class="sb-cell cut-len">길이</div>
+  <div class="sb-cell">화면 구성</div>
+  <div class="sb-cell">사운드</div>
+  <div class="sb-cell">비고</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">1</div>
+  <div class="sb-cell cut-len">3초</div>
+  <div class="sb-cell">투기장 와이드 샷 — 횃불·관중·기수 가문 깃발이 휘날리는 축제 분위기</div>
+  <div class="sb-cell">축제 BGM 페이드 인 + 관중 함성</div>
+  <div class="sb-cell">데이터레이어 활성화 직후</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">2</div>
+  <div class="sb-cell cut-len">2초</div>
+  <div class="sb-cell">투기장 중앙 클로즈업 — 스텔 사회자 등장</div>
+  <div class="sb-cell">발걸음 SFX + BGM 유지</div>
+  <div class="sb-cell">스텔 NPC 모델 재활용</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">3</div>
+  <div class="sb-cell cut-len">3초</div>
+  <div class="sb-cell">스텔의 도전자(플레이어) 환영 인사 — 카메라가 플레이어 캐릭터로 컷 전환</div>
+  <div class="sb-cell">스텔 보이스 (TBD)</div>
+  <div class="sb-cell">보이스 신규 또는 기존 자산</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">4</div>
+  <div class="sb-cell cut-len">1초</div>
+  <div class="sb-cell">1라운드 도발 시퀀스로 연결</div>
+  <div class="sb-cell">BGM 긴장 음악 전환</div>
+  <div class="sb-cell">—</div>
+</div>
+
+<div class="sub-hd-2">총 길이</div>
+<ul><li>약 <strong>9초</strong> (스킵 가능)</li></ul>
+
+<div class="sub-hd">7.3 · 라운드 도발 시퀀스 — <code>Sequence_DuelFestival_RoundTaunt</code></div>
+<div class="cl cl-g">
+<div class="cl-lbl">concept</div>
+매 라운드 시작 시 재생되는 짧은 도입 컷. <strong>해당 라운드의 챔피언 NPC를 시퀀스 카메라가 잡아주는 NPC 복제 컷신</strong>.
+</div>
+
+<div class="sub-hd-2">작동 방식</div>
+<ul>
+<li>시퀀스 자체는 <strong>라운드 공용 1종</strong></li>
+<li>매 라운드 시작 시 해당 라운드의 챔피언 NPC를 시퀀스용으로 복제하여 카메라 컷에 배치</li>
+<li>도발 모션은 NPC별 모션을 호출</li>
+</ul>
+
+<div class="sub-hd-2">트리거 시점 차별화</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:120px;">라운드</th><th>트리거 시점</th><th>선행 처리</th></tr></thead>
+<tbody>
+<tr><td><strong>1라운드</strong></td><td>입장 시퀀스 종료 직후</td><td>입장 시퀀스 → 즉시 도발 시퀀스</td></tr>
+<tr><td><strong>2·3라운드</strong></td><td>라운드 사이 버퍼 시간 종료 후</td><td>HP 회복 처리 → 도발 시퀀스</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">스토리보드</div>
+<div class="sb-cut head">
+  <div class="sb-cell cut-num">컷</div>
+  <div class="sb-cell cut-len">길이</div>
+  <div class="sb-cell">화면 구성</div>
+  <div class="sb-cell">사운드</div>
+  <div class="sb-cell">비고</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">1</div>
+  <div class="sb-cell cut-len">1초</div>
+  <div class="sb-cell">투기장 반대편 입장구 — 챔피언 NPC가 입장하는 실루엣</div>
+  <div class="sb-cell">발걸음 SFX</div>
+  <div class="sb-cell">NPC 복제 후 시퀀스 카메라 워크</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">2</div>
+  <div class="sb-cell cut-len">2초</div>
+  <div class="sb-cell">챔피언 NPC 클로즈업 — 도발 모션 (무기 들기 / 자세 잡기 / 외침 등)</div>
+  <div class="sb-cell">도발 모션 SFX + 관중 함성</div>
+  <div class="sb-cell">NPC별 도발 모션 호출</div>
+</div>
+<div class="sb-cut">
+  <div class="sb-cell cut-num">3</div>
+  <div class="sb-cell cut-len">1초</div>
+  <div class="sb-cell">플레이어 시점으로 컷 전환 — 결투 시작 직전 긴장 강조</div>
+  <div class="sb-cell">긴장 BGM 강조</div>
+  <div class="sb-cell">HUD 활성화 트리거</div>
+</div>
+
+<div class="sub-hd-2">총 길이</div>
+<ul><li>약 <strong>4초</strong> (스킵 가능)</li></ul>
+
+<div class="sub-hd">7.4 · 시퀀스 작업 항목</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>항목</th><th style="width:120px;">분류</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td><code>Sequence_DuelFestival_Entry</code></td><td><span class="marker new">시퀀스 신규</span></td><td>약 9초 / 4컷 / 스킵 가능</td></tr>
+<tr><td><code>Sequence_DuelFestival_RoundTaunt</code></td><td><span class="marker new">시퀀스 신규</span></td><td>약 4초 / 3컷 / 라운드 공용 / NPC 복제 방식 / 스킵 가능</td></tr>
+<tr><td>스텔 사회자 보이스 (입장)</td><td><span class="marker new">사운드</span></td><td>신규 보이스 녹음 필요</td></tr>
+<tr><td>NPC 도발 모션</td><td><span class="marker exist">모션</span></td><td>NPC별 기존 모션 활용. 신규 작업 없음 권장</td></tr>
+</tbody>
+</table></div>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-08 구현 사항 ═══════ -->
+<div class="tab-content" id="t08">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-08 · IMPLEMENTATION</div>
+  <div class="sec-title">구현 사항</div>
+  <div class="sec-desc">테이블 구조 / Duel.Tb / DuelChampion.Tb / 매칭 로직 / 퀘스트 시스템 / 시스템 메시지.</div>
+</div>
+
+<div class="sub-hd">테이블 구조 — <code>MultiEvent.Tb</code> 참조 + <code>Duel.Tb</code> 신설</div>
+<p>기본 구조는 <code>MultiEvent.Tb</code>가 결투 축제 식별자를 참조하는 형태로 두고, 결투 콘텐츠 전용 데이터는 <code>Duel.Tb</code> 신설 테이블에서 관리한다. <strong>매칭 룰은 별도 테이블 없이 서버 런타임 로직으로 처리</strong>.</p>
+
+<div class="sub-hd-2">테이블 관계도</div>
+<div class="ascii-flow">MultiEventGroup.Tb
+       ↓
+MultiEvent.Tb ──────→ Duel.Tb (신설)
+       │                 │
+       │                 ├→ Round1ChampionGroupId ─┐
+       │                 ├→ Round2ChampionGroupId ─┼→ DuelChampion.Tb (신설)
+       │                 └→ Round3ChampionGroupId ─┘         ↓
+       │                                              Npc.Tb 참조
+       │
+       └→ Quest.Tb → QuestTask.Tb (TaskType: Duel 신규)
+                      ↓ Param
+                      └→ duelId, roundNum, baseScore</div>
+
+<div class="sub-hd"><code>MultiEvent.Tb</code> 활용</div>
+<ul>
+<li><code>EMultiEventType</code> 컬럼에 신규 값 <code>Duel</code> 추가</li>
+<li><code>DungeonId</code> 컬럼이 <code>Duel.Tb</code>의 식별자를 참조</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:34%;">컬럼</th><th>활용 방식</th></tr></thead>
+<tbody>
+<tr><td><code>DungeonId</code></td><td><code>Duel.Tb</code> 식별자 참조</td></tr>
+<tr><td><code>GroupId</code></td><td><code>MultiEventGroup.Tb</code> 그룹 식별자</td></tr>
+<tr><td><code>MultiEventType</code></td><td><code>Duel</code> 값 신규 추가</td></tr>
+<tr><td><code>StartAreaId</code> / <code>AreaId</code> / <code>WorldSpotId</code></td><td>회색늑대부족 투기장 위치</td></tr>
+<tr><td><code>Sequence</code></td><td><code>Sequence_DuelFestival_Entry</code> 입장 시퀀스</td></tr>
+<tr><td><code>ActivateDataLayer</code> / <code>DeactivateDataLayer</code> / <code>FailedDataLayer</code></td><td>결투 축제 데이터레이어</td></tr>
+<tr><td><code>Rank1</code> / <code>Rank2</code> / <code>Rank3</code></td><td>클리어 시간 기준 랭크</td></tr>
+<tr><td><code>RewardGroupId</code></td><td>클리어 보상 그룹</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd"><code>Duel.Tb</code> <span class="b b-nw">신설</span></div>
+<p>결투 축제 콘텐츠 단위 룰. 각 라운드별 챔피언 그룹 ID를 정적 컬럼으로 명시.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:24%;">컬럼명</th><th style="width:38%;">설명</th><th>기본값 / 비고</th></tr></thead>
+<tbody>
+<tr><td><code>Id</code></td><td>결투 콘텐츠 식별자 (<code>MultiEvent.Tb &gt; DungeonId</code>에서 참조)</td><td>—</td></tr>
+<tr><td><code>Name</code></td><td>결투 콘텐츠 이름</td><td>—</td></tr>
+<tr><td><code>Round1ChampionGroupId</code></td><td>1라운드 챔피언 그룹</td><td><code>DuelChampion.Tb &gt; GroupId</code> 참조 — 회색늑대부족 엘리트 풀</td></tr>
+<tr><td><code>Round2ChampionGroupId</code></td><td>2라운드 챔피언 그룹</td><td><code>DuelChampion.Tb &gt; GroupId</code> 참조 — 3개 가문 통합 풀</td></tr>
+<tr><td><code>Round3ChampionGroupId</code></td><td>3라운드 챔피언 그룹</td><td><code>DuelChampion.Tb &gt; GroupId</code> 참조 — 3개 가문 통합 풀 (시즌1엔 Round2와 동일 GroupId 가능)</td></tr>
+<tr><td><code>RoundTimeLimit</code></td><td>라운드 제한 시간(초)</td><td>180</td></tr>
+<tr><td><code>RoundBufferTime</code></td><td>라운드 사이 버퍼 시간(초)</td><td>5~10 (협의)</td></tr>
+<tr><td><code>HpRecoveryOnDefeat</code></td><td>패배 시 HP 회복률(%)</td><td>100</td></tr>
+<tr><td><code>HpRecoveryOnVictory</code></td><td>승리 시 HP 회복률(%)</td><td>50 (협의)</td></tr>
+<tr><td><code>TimeBonusCoef</code></td><td>시간 보너스 계수 (1초당 점수)</td><td>1</td></tr>
+<tr><td><code>WlWeightCoef</code></td><td>월드레벨 가중치 계수</td><td>0.1</td></tr>
+<tr><td><code>RestrictItemUse</code></td><td>소모품 사용 제한 여부</td><td>True</td></tr>
+<tr><td><code>SeasonAffixApplied</code></td><td>시즌 효과 적용 여부</td><td>True (모든 라운드 NPC 적용)</td></tr>
+<tr><td><code>RoundTauntSequence</code></td><td>라운드 도발 시퀀스 경로</td><td><code>Sequence_DuelFestival_RoundTaunt</code></td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd"><code>DuelChampion.Tb</code> <span class="b b-nw">신설</span></div>
+<p>1·2·3라운드 모든 챔피언 NPC 통합 관리. 각 챔피언은 <code>Npc.Tb</code>의 NpcId를 참조.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:18%;">컬럼명</th><th style="width:38%;">설명</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td><code>Id</code></td><td>챔피언 식별자</td><td>—</td></tr>
+<tr><td><code>GroupId</code></td><td>챔피언 그룹 (라운드별 그룹 분류용)</td><td><code>Duel.Tb &gt; Round1·2·3 ChampionGroupId</code>에서 참조</td></tr>
+<tr><td><code>RoundType</code></td><td>라운드 타입 (<code>GreywolfElite</code> / <code>BannerHouse</code>)</td><td>1라운드용 / 2·3라운드용 구분 — 서버 런타임 매칭 분기</td></tr>
+<tr><td><code>HouseId</code></td><td>기수 가문 식별자</td><td>1=엄버 / 2=혼우드 / 3=맨덜리 / 0=회색늑대부족 — 서버 런타임 가문 필터링용</td></tr>
+<tr><td><code>NpcId</code></td><td><code>Npc.Tb</code>에서 참조해 올 NpcId</td><td>BP · AI · 스킬셋 · 스케일링 · 스폰 정보는 Npc.Tb에서 별도 적용</td></tr>
+</tbody>
+</table></div>
+<div class="cl cl-b">
+Round2 · Round3가 같은 GroupId를 참조할 경우 동일한 18종 NPC가 두 라운드 그룹에 모두 매칭됨. 서버는 매칭 시점에 <code>HouseId</code>로 가문 필터링하여 적절한 NPC를 선출.
+</div>
+
+<div class="sub-hd">매칭 로직 — 서버 런타임 처리</div>
+<p>매칭 룰은 별도 테이블이 아닌 <strong>서버 런타임 로직</strong>으로 처리한다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:120px;">라운드</th><th>매칭 처리</th></tr></thead>
+<tbody>
+<tr><td><strong>1라운드</strong></td><td><code>Round1ChampionGroupId</code> 그룹 내 무작위 1종 선출</td></tr>
+<tr><td><strong>2라운드</strong></td><td><code>Round2ChampionGroupId</code> 그룹 → 플레이어 기수 가문 제외 → 가문 1개 무작위 선택 → 해당 가문 NPC 무작위 1종 선출</td></tr>
+<tr><td><strong>3라운드</strong></td><td><code>Round3ChampionGroupId</code> 그룹 → 플레이어 기수 가문 + 2라운드 선출 가문 제외 → 남은 가문 NPC 무작위 1종 선출</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">Duel 콘텐츠 모듈 세션 메모리에 보유할 정보</div>
+<ul>
+<li>플레이어 기수 가문 ID</li>
+<li>2라운드 선출 가문 ID (3라운드 매칭 시 참조)</li>
+</ul>
+<p>콘텐츠 진입 시점에 2·3라운드 가문을 한 번에 결정하는 옵션도 가능. 이는 Duel 콘텐츠 모듈 구현 단계에서 결정.</p>
+
+<div class="cl cl-a">
+<div class="cl-lbl">서버 협의 필요</div>
+서버 런타임 가문 필터링 로직 구현 방식.
+</div>
+
+<div class="sub-hd">퀘스트 시스템 — 신규 <code>EQuestTaskType.Duel</code></div>
+
+<div class="sub-hd-2">신규 TaskType 정의</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:160px;">항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>TaskType</td><td><code>Duel</code></td></tr>
+<tr><td>진행 조건</td><td>라운드 챔피언 NPC 처치 또는 라운드 제한 시간 만료</td></tr>
+<tr><td>완료 조건</td><td>라운드 결과 확정 (승/패 무관 다음 Task 진행)</td></tr>
+<tr><td>Task 구조</td><td>라운드별 Task 분리 — 1라운드 Task 1개 / 2라운드 Task 1개 / 3라운드 Task 1개</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">Task 별 매핑</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>QuestTask</th><th>라운드</th><th>TaskType</th><th>매칭 풀</th></tr></thead>
+<tbody>
+<tr><td><strong>Task 1</strong></td><td>1라운드</td><td><code>Duel</code></td><td><code>Duel.Tb &gt; Round1ChampionGroupId</code></td></tr>
+<tr><td><strong>Task 2</strong></td><td>2라운드</td><td><code>Duel</code></td><td><code>Duel.Tb &gt; Round2ChampionGroupId</code> (서버 런타임 가문 필터링)</td></tr>
+<tr><td><strong>Task 3</strong></td><td>3라운드</td><td><code>Duel</code></td><td><code>Duel.Tb &gt; Round3ChampionGroupId</code> (서버 런타임 가문 필터링)</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">Duel TaskType Param 구조</div>
+<p>Param에는 Task 단위 변동 값만 저장. 콘텐츠 전체 공통 룰은 <code>duelId</code>로 <code>Duel.Tb</code>를 참조.</p>
+<pre><code>{
+  <span class="json-key">"duelId"</span>: <span class="json-str">"Duel.Tb 식별자"</span>,
+  <span class="json-key">"roundNum"</span>: <span class="json-str">"1 / 2 / 3"</span>,
+  <span class="json-key">"baseScore"</span>: <span class="json-str">"100 / 200 / 300"</span>
+}</code></pre>
+
+<div class="sub-hd-2">파라미터 상세</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:140px;">파라미터</th><th>설명</th><th style="width:30%;">라운드별 값</th></tr></thead>
+<tbody>
+<tr><td><code>duelId</code></td><td>참조할 Duel.Tb 식별자</td><td>모든 라운드 동일 (콘텐츠 식별자)</td></tr>
+<tr><td><code>roundNum</code></td><td>라운드 번호</td><td><code>1</code> / <code>2</code> / <code>3</code></td></tr>
+<tr><td><code>baseScore</code></td><td>라운드 베이스 점수</td><td><code>100</code> / <code>200</code> / <code>300</code></td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd-2">라운드별 Task 파라미터 예시</div>
+
+<div class="two-col">
+<div>
+<p style="font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:600;letter-spacing:.04em;">Task 1 (1라운드)</p>
+<pre><code>{
+  <span class="json-key">"duelId"</span>: <span class="json-str">"9904001"</span>,
+  <span class="json-key">"roundNum"</span>: <span class="json-str">"1"</span>,
+  <span class="json-key">"baseScore"</span>: <span class="json-str">"100"</span>
+}</code></pre>
+</div>
+<div>
+<p style="font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:600;letter-spacing:.04em;">Task 2 (2라운드)</p>
+<pre><code>{
+  <span class="json-key">"duelId"</span>: <span class="json-str">"9904001"</span>,
+  <span class="json-key">"roundNum"</span>: <span class="json-str">"2"</span>,
+  <span class="json-key">"baseScore"</span>: <span class="json-str">"200"</span>
+}</code></pre>
+</div>
+</div>
+
+<p style="font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:600;letter-spacing:.04em;">Task 3 (3라운드)</p>
+<pre><code>{
+  <span class="json-key">"duelId"</span>: <span class="json-str">"9904001"</span>,
+  <span class="json-key">"roundNum"</span>: <span class="json-str">"3"</span>,
+  <span class="json-key">"baseScore"</span>: <span class="json-str">"300"</span>
+}</code></pre>
+
+<div class="cl cl-r">
+<div class="cl-lbl">서버 측 검증 필요</div>
+1~3 라운드 서순이 틀리게 세팅되어 있으면 서버 에러 처리 필요.
+</div>
+
+<div class="sub-hd-2">라운드 사이 버퍼 시간 처리</div>
+<ul>
+<li>별도 Task로 분리하지 않음</li>
+<li>각 Duel Task의 시작 시점에 다음 처리:
+  <ol style="margin-top:6px;">
+    <li>HP 회복 처리 (전 라운드 결과에 따른 회복률 적용 — <code>Duel.Tb</code> 참조)</li>
+    <li>도발 시퀀스 트리거 (<code>Duel.Tb &gt; RoundTauntSequence</code>)</li>
+    <li>플레이어 조작 제한 (<code>Duel.Tb &gt; RoundBufferTime</code> 동안)</li>
+  </ol>
+</li>
+</ul>
+
+<div class="sub-hd"><code>ContentsChance.Tb</code></div>
+<ul>
+<li>멀티 이벤트 풀 활용 — 신규 컬럼 추가 없음</li>
+<li>본 콘텐츠를 멀티 이벤트 풀에 매핑</li>
+</ul>
+
+<div class="sub-hd">시스템 메시지 (<code>ClientString.Tb</code>)</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:38%;">Key</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>BROADCAST_CHAT_DUEL_FESTIVAL_READY</code></td><td>잠시 후, 회색늑대부족 투기장에서 [북부 기수 결투 축제]가 시작됩니다.</td></tr>
+<tr><td><code>BROADCAST_CHAT_DUEL_FESTIVAL_SPAWN</code></td><td>회색늑대부족이 [북부 기수 결투 축제] 도전자를 부르고 있습니다.</td></tr>
+<tr><td><code>DUEL_ROUND_START</code></td><td>{RoundNum}라운드: {OpponentName} 등장</td></tr>
+<tr><td><code>DUEL_ROUND_VICTORY</code></td><td>{RoundNum}라운드 승리 — 소요 시간 {Time}초</td></tr>
+<tr><td><code>DUEL_ROUND_DEFEAT</code></td><td>{RoundNum}라운드 패배</td></tr>
+<tr><td><code>DUEL_ITEM_RESTRICTED</code></td><td>결투 중에는 회복 물약과 소모품을 사용할 수 없습니다.</td></tr>
+</tbody>
+</table></div>
+
+</div>
+</div>
+
+
+<!-- ═══════ S-09 리소스 & 협업 ═══════ -->
+<div class="tab-content" id="t09">
+<div class="pane">
+
+<div class="sec-hd">
+  <div class="sec-code">S-09 · RESOURCES & COLLABORATION</div>
+  <div class="sec-title">리소스 & 협업</div>
+  <div class="sec-desc">필요 리소스 / UP01 업데이트 목표 / 협업 결정 필요 사항 / Appendix.</div>
+</div>
+
+<div class="sub-hd">필요 리소스 — UI 마커</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:30%;">리소스</th><th>용도</th></tr></thead>
+<tbody>
+<tr><td><code>IMG_DuelMarker</code></td><td>결투 축제 콘텐츠 마커</td></tr>
+<tr><td><code>IMG_DuelMarker_Before</code></td><td>결투 축제 시작 예고 마커</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd">필요 리소스 — UI <span style="font-size:11px;color:var(--text3);font-weight:400;letter-spacing:0;">(S-06 참조)</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:34%;">리소스</th><th>용도</th></tr></thead>
+<tbody>
+<tr><td>참여 확인 패널</td><td>월드맵 마커 클릭 시</td></tr>
+<tr><td>라운드 인디케이터 HUD</td><td>인게임 상단</td></tr>
+<tr><td>상대 정보 패널</td><td>인게임 상단 (가문 문장 포함)</td></tr>
+<tr><td>라운드 결과 화면 (3라운드 통합)</td><td>종료 시 결과 표시</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd">필요 리소스 — 시퀀스 <span style="font-size:11px;color:var(--text3);font-weight:400;letter-spacing:0;">(S-07 참조)</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:38%;">시퀀스</th><th>용도</th></tr></thead>
+<tbody>
+<tr><td><code>Sequence_DuelFestival_Entry</code></td><td>입장 시퀀스 약 9초 / 4컷</td></tr>
+<tr><td><code>Sequence_DuelFestival_RoundTaunt</code></td><td>라운드 도발 시퀀스 약 4초 / 3컷 / 라운드 공용 / NPC 복제 방식</td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd">필요 리소스 — 데이터레이어 / 환경 아트 <span style="font-size:11px;color:var(--text3);font-weight:400;letter-spacing:0;">(S-03 참조)</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>항목</th><th style="width:120px;">분류</th><th style="width:36%;">신규/재활용</th></tr></thead>
+<tbody>
+<tr><td><code>DataLayer_DuelFestival_Active</code></td><td>데이터레이어</td><td><span class="marker new">신규</span></td></tr>
+<tr><td>기수 가문 깃발 텍스처 3종</td><td>머터리얼</td><td><span class="marker exist">기존 활용</span></td></tr>
+<tr><td>관중 NPC 배치</td><td>환경 액터</td><td><span class="marker exist">기존 활용</span> (배치 작업)</td></tr>
+<tr><td>관중석 구조물 / 천막 / 토템</td><td>프랍</td><td><span class="marker exist">기존 활용</span> (배치 · 꾸밈 작업)</td></tr>
+<tr><td>야간 라이팅 / 시간대 변환</td><td>라이팅</td><td><span class="marker new">신규</span></td></tr>
+<tr><td>축제 BGM / 함성 SFX</td><td>사운드</td><td><span class="marker new">신규</span></td></tr>
+</tbody>
+</table></div>
+
+<div class="sub-hd">필요 리소스 — NPC 모델 / 모션</div>
+<ul>
+<li><strong>회색늑대부족 챔피언 (1라운드)</strong>: 회색늑대부족 엘리트 NPC 풀 그대로 활용 — <span class="marker exist">신규 작업 없음</span></li>
+<li><strong>기수 가문 챔피언 (2/3라운드)</strong>: PC 모델 + 기수 가문 코스튬 머터리얼 18종</li>
+<li><strong>스텔 사회자</strong>: 기존 NPC 모델 재활용 + 보이스 녹음 필요</li>
+</ul>
+
+<div class="sub-hd">필요 리소스 — AI 행동 트리</div>
+<ul>
+<li>회색늑대부족 챔피언 (1라운드): 기존 AI 그대로 활용 → <span class="marker exist">신규 작업 없음</span></li>
+<li>기수 가문 챔피언 (2/3라운드): 기존 <code>Npc.Tb</code> 데이터 그대로 활용 → <span class="marker exist">신규 작업 없음</span></li>
+</ul>
+
+<div class="sub-hd">UP01 업데이트 목표</div>
+<div class="card-grid">
+  <div class="ic"><div class="ic-lbl">기능</div><div class="ic-val">결투 축제 기능 구현 + 회색늑대부족 투기장 권역 데이터레이어 셋업</div></div>
+  <div class="ic"><div class="ic-lbl">NPC</div><div class="ic-val">기수 가문 챔피언 NPC 18종 등록</div></div>
+  <div class="ic"><div class="ic-lbl">1라운드</div><div class="ic-val">회색늑대부족 챔피언은 엘리트 NPC 풀 매핑만 진행</div></div>
+  <div class="ic"><div class="ic-lbl">시퀀스</div><div class="ic-val">2종 (입장 / 라운드 도발)</div></div>
+  <div class="ic"><div class="ic-lbl">UI</div><div class="ic-val">UI 마커 2종 + 인게임 HUD / 결과 화면 신규 작업</div></div>
+  <div class="ic"><div class="ic-lbl">아트</div><div class="ic-val">데이터레이어 환경 구성 (라이팅·BGM 신규 / 액터 배치·꾸밈)</div></div>
+  <div class="ic"><div class="ic-lbl">시즌 효과</div><div class="ic-val gd">시즌1 효과 연동 (효과 확정 후 추가 작업)</div></div>
+</div>
+
+<div class="sub-hd">협업 / 결정 필요 사항</div>
+<div class="collab-grid">
+  <div class="collab crit">
+    <div class="collab-tag">★★★ critical</div>
+    <div class="collab-ttl">시즌1 효과 종류 확정 및 결투 콘텐츠 연동</div>
+    <div class="collab-meta">담당: 전투 / 클래스 / 필드 파트<br>시한: 시즌 효과 기획 확정 후</div>
+  </div>
+  <div class="collab crit">
+    <div class="collab-tag">★★★ critical</div>
+    <div class="collab-ttl">서버 런타임 가문 필터링 로직 구현 위치</div>
+    <div class="collab-meta">담당: 필드 파트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">major</div>
+    <div class="collab-ttl">라운드 사이 버퍼 시간 길이 (5~10초 범위 결정)</div>
+    <div class="collab-meta">담당: 전투 파트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">major</div>
+    <div class="collab-ttl">1라운드 회색늑대부족 엘리트 NPC 풀 범위</div>
+    <div class="collab-meta">담당: 전투 / 필드 파트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">major</div>
+    <div class="collab-ttl">던전 내 소모품 사용 제한 시스템 활용 가능 여부</div>
+    <div class="collab-meta">담당: 필드 파트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">major</div>
+    <div class="collab-ttl">기수 가문 깃발 텍스처 시즌 가문 시스템과 공용 가능 여부</div>
+    <div class="collab-meta">담당: 아트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">major</div>
+    <div class="collab-ttl">콘텐츠 UX/UI 와이어프레임 상세 설계</div>
+    <div class="collab-meta">담당: UX 파트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">major</div>
+    <div class="collab-ttl">NPC 복제 시퀀스 컷신 구현 가능 여부</div>
+    <div class="collab-meta">담당: 시네마틱 파트<br>시한: 작업 착수 전</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">minor</div>
+    <div class="collab-ttl">점수 공식 수치 최종 (베이스 / 계수)</div>
+    <div class="collab-meta">담당: 필드 파트<br>시한: 구현 중 조율</div>
+  </div>
+  <div class="collab">
+    <div class="collab-tag">minor</div>
+    <div class="collab-ttl">라운드 승리 시 HP 회복률 (제안 50%) 최종</div>
+    <div class="collab-meta">담당: 필드 파트<br>시한: 구현 중 조율</div>
+  </div>
+</div>
+
+<div class="sub-hd">Appendix · 컨셉 기획서 참조</div>
+<p>본 구현 기획서는 <strong>[S1] 북부 기수 결투 축제 컨셉 기획서 v0.1.4</strong> 기반으로 작성됨.</p>
+
+<div class="sub-hd">Appendix · 습격방어전과의 차이점 요약</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:18%;">항목</th><th>습격방어전</th><th>결투 축제</th></tr></thead>
+<tbody>
+<tr><td><strong>입장 인원</strong></td><td>2~4인 다인</td><td>1인 단독</td></tr>
+<tr><td><strong>매칭 방식</strong></td><td>난입 매칭</td><td>단순 큐 매칭</td></tr>
+<tr><td><strong>콘텐츠 구조</strong></td><td>단일 퀘스트 + 다중 태스크</td><td>3라운드 토너먼트 (Duel TaskType, 라운드별 Task 분리)</td></tr>
+<tr><td><strong>점수 산정</strong></td><td>기여도 기반</td><td>라운드 승리 + 시간 + 월드레벨</td></tr>
+<tr><td><strong>AI 작업</strong></td><td>기존 몬스터 NPC 활용</td><td>PC형 행동 트리 신규 작업 <span class="b b-p1">★</span></td></tr>
+<tr><td><strong>소모품 사용</strong></td><td>가능</td><td>불가 (1:1 동등 결투 보장)</td></tr>
+<tr><td><strong>시즌 효과</strong></td><td>적용</td><td>적용 (모든 라운드 NPC 적용)</td></tr>
+<tr><td><strong>테이블 구조</strong></td><td><code>MultiEvent.Tb</code> 단독</td><td><code>MultiEvent.Tb</code> 참조 + <code>Duel.Tb</code> 신설</td></tr>
+</tbody>
+</table></div>
+
+</div>
+</div>
+
+<div class="doc-footer">
+<span class="conf">CONFIDENTIAL</span> &nbsp;·&nbsp; Netmarble Neo · Project T &nbsp;·&nbsp; Season 1 Asia Build &nbsp;·&nbsp; 작성: 박찬현 (필드 파트) &nbsp;·&nbsp; v0.1.8 (DRAFT)
+</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+document.addEventListener('keydown',(e)=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  const tabs=Array.from(document.querySelectorAll('.tab-btn'));
+  const cur=tabs.findIndex(b=>b.classList.contains('active'));
+  if(e.key==='ArrowRight'&&cur<tabs.length-1){tabs[cur+1].click();e.preventDefault();}
+  if(e.key==='ArrowLeft'&&cur>0){tabs[cur-1].click();e.preventDefault();}
+});
+</script>
+</div>
