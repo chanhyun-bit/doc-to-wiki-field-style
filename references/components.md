@@ -6,28 +6,39 @@
 
 ## 1. 기본 레이아웃
 
-### 1.1 문서 헤더 + 탭 바
+### 1.1 사이드바 + 메인 (필드파트 표준 레이아웃)
+
+2026-05-12 이후 표준: **왼쪽 240px 사이드바** + 메인 콘텐츠. DRAFT 메타 태그는 상단에서 제거하고 footer에만 유지. 본문 폭 920px. 자세한 근거는 메모리 `feedback_field_style_sidebar_layout.md`.
 
 ```html
-<div class="doc-header">
-  <div class="header-top">
-    <span class="doc-season">Season 1 · Asia Build</span>
-    <span class="doc-title">[문서 제목]</span>
-    <div class="doc-meta">
-      <span class="meta-tag">[부서명]</span>
-      <span class="meta-tag">[작성자]</span>
-      <span class="meta-tag">[작성일]</span>
-      <span class="meta-tag draft">DRAFT</span>
-      <span class="meta-tag ver">v0.1.0</span>
-    </div>
+<button class="sidebar-toggle" aria-label="메뉴 토글">☰</button>
+
+<aside class="doc-sidebar">
+  <div class="sidebar-meta">
+    <div class="doc-season">Season 1 · Asia Build</div>
+    <div class="doc-title">[문서 제목]</div>
+    <div class="meta-row">[부서명] · [작성자]</div>
+    <div class="meta-row"><span class="ver">v0.X.X</span> · [작성일]</div>
   </div>
-  <div class="tab-bar">
+  <nav class="tab-bar">
     <button class="tab-btn active" data-tab="t01"><span class="tab-snum">S-01</span>탭1</button>
     <button class="tab-btn" data-tab="t02"><span class="tab-snum">S-02</span>탭2</button>
-    <!-- 8~10개 탭 -->
-  </div>
-</div>
+    <!-- 5~9개 탭 (사이드바라 그 이상도 가독성 유지 가능) -->
+  </nav>
+</aside>
+
+<main class="doc-main">
+  <!-- 탭 콘텐츠가 여기 -->
+</main>
 ```
+
+특징:
+- **Sticky 사이드바** (`position:sticky;top:0;height:100vh`) — 스크롤해도 항상 보임
+- **Active indicator** — 현재 탭에 왼쪽 골드 막대(4px) + 골드 배경
+- **모바일 햄버거** — 720px 이하에서 사이드바가 토글 (기본 숨김 → 햄버거 버튼 클릭 시 표시)
+- **본문 폭 920px** — `.pane{max-width:920px}` 한국어 가독성 최적
+
+> 상단 가로탭 layout(이전 표준)은 폐기. 9개 이상 탭에서 가로 스크롤 발생 + 색상만으로 active 표시(색맹 비친화) 등 문제 있었음.
 
 ### 1.2 탭 콘텐츠 영역
 
@@ -62,9 +73,9 @@
 </div>
 ```
 
-### 1.5 탭 전환 스크립트 (모든 문서 공통)
+### 1.5 탭 전환 + 사이드바 토글 스크립트 (모든 문서 공통)
 
-문서 끝에 반드시 추가:
+`</main>` 직후 문서 끝에 반드시 추가:
 
 ```html
 <script>
@@ -74,15 +85,26 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(btn.dataset.tab).classList.add('active');
+    // 모바일에서 탭 클릭 시 사이드바 자동 닫기
+    if(window.innerWidth<=720){
+      document.querySelector('.doc-sidebar').classList.remove('open');
+    }
     window.scrollTo({top:0,behavior:'smooth'});
   });
 });
+// 모바일 햄버거 토글
+const toggle=document.querySelector('.sidebar-toggle');
+const sidebar=document.querySelector('.doc-sidebar');
+if(toggle&&sidebar){
+  toggle.addEventListener('click',()=>sidebar.classList.toggle('open'));
+}
+// 키보드 단축키 — 사이드바 세로 배치라 위/아래 우선, 좌/우도 동작
 document.addEventListener('keydown',(e)=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   const tabs=Array.from(document.querySelectorAll('.tab-btn'));
   const cur=tabs.findIndex(b=>b.classList.contains('active'));
-  if(e.key==='ArrowRight'&&cur<tabs.length-1){tabs[cur+1].click();e.preventDefault();}
-  if(e.key==='ArrowLeft'&&cur>0){tabs[cur-1].click();e.preventDefault();}
+  if((e.key==='ArrowDown'||e.key==='ArrowRight')&&cur<tabs.length-1){tabs[cur+1].click();e.preventDefault();}
+  if((e.key==='ArrowUp'||e.key==='ArrowLeft')&&cur>0){tabs[cur-1].click();e.preventDefault();}
 });
 </script>
 ```

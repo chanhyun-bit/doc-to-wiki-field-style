@@ -158,11 +158,35 @@ MCP가 연결되지 않은 환경(`mcp__wiki__*` 도구 부재)에서는 업로�
 
 전체 디자인은 `references/field-style-reference.html`의 baseline을 따른다:
 
+- **레이아웃**: 왼쪽 240px 사이드바 + 메인 콘텐츠. 상단 가로탭 사용 금지 (2026-05-12 표준 변경).
 - 메인 컬러: `#A87820` (gold), `#C99A2A` (gold2), `#D4B060` (gold-dim)
 - 배경: `#F7F4EE` 베이지 톤
 - 다크 mockup 영역: `#1A1510` 배경 + 골드 글로우
-- 폰트: baseline의 `@import` 그대로 유지 (Noto Sans KR / Noto Serif KR / JetBrains Mono / Cinzel + 시스템 폰트 폴백)
+- 폰트: 시스템 폰트 폴백 체인 (Noto Sans KR / Noto Serif KR / JetBrains Mono / Cinzel + 시스템 폰트)
 - 분류 색상 변수: `--umber` / `--horn` / `--mand` / `--grey` (도메인 적응 가능)
+- 본문 폭: `.pane{max-width:920px}` (한국어 가독성 최적)
+
+#### 레이아웃 — 사이드바 + 메인
+
+```html
+<button class="sidebar-toggle" aria-label="메뉴 토글">☰</button>
+<aside class="doc-sidebar">
+  <div class="sidebar-meta">[제목 / 버전 / 작성자]</div>
+  <nav class="tab-bar">[세로 탭 목록]</nav>
+</aside>
+<main class="doc-main">
+  <div class="tab-content active">[본문]</div>
+  <div class="doc-footer">[CONFIDENTIAL · v0.X.X (DRAFT)]</div>
+</main>
+```
+
+특징:
+- Sticky 사이드바 (`position:sticky;top:0;height:100vh`)
+- Active 탭: 왼쪽 골드 막대 4px + 골드 배경 (색맹 친화)
+- DRAFT 메타 태그는 상단에서 제거 — footer의 `v0.X.X (DRAFT)`로만 표시
+- 모바일(`@media (max-width:720px)`)에서 사이드바 햄버거 토글
+
+자세한 마크업은 `references/components.md`의 1.1 / 1.5 섹션.
 
 #### 콘텐츠별 컬러 변수 (도메인 적응)
 
