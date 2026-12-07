@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크몽 출시 대행 가격 조사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a pricing research report for a business plan, read by the planner and colleagues
+   IDEA a Swiss timetable / price board: strict left edge, hanging figures, thick top rules
+   PICTURE one ruled range board: every alternative's price span on one won scale, our hypotheses in red
+   COLOUR white ground, black ink, signal red only for our own price hypotheses, one grey for Kmong spans
+   TYPE Archivo 800 wide for figures and titles, Noto Sans KR for Hangul text
+   LAYOUT title and finding on top, four hanging figures, then the full-width range board; sections below share one left edge */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f1f1f1);--mute:light-dark(#5d5d5d,#a9a9a9);--rule:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#191919);--red:light-dark(#e4002b,#ff4d61);--bar:light-dark(#1d1d1d,#d8d8d8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Archivo','Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-top:10px solid var(--ink);padding-top:clamp(24px,4vw,48px)}
+.meta{font-size:13px;color:var(--mute);margin:0 0 14px}
+h1{font-family:'Archivo','Noto Sans KR',sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:22em}
+.lead{font-size:17px;max-width:46em;margin:0 0 28px}
+.lead b{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0 16px;border-top:2px solid var(--ink);margin-bottom:36px}
+.figs div{padding:14px 18px 16px 0;border-bottom:1px solid var(--rule)}
+.figs strong{display:block;font-stretch:112%;font-weight:800;font-size:clamp(22px,2.3vw,30px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .hot strong{color:var(--red)}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+section{border-top:2px solid var(--ink);padding:28px 0 40px}
+section>p{max-width:46em;margin:0 0 18px}
+.board{margin:6px 0 4px}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 9.5rem;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row .lab{font-size:15px;line-height:1.35}
+.row .lab small{display:block;font-size:13px;color:var(--mute)}
+.track{position:relative;height:18px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 10%)}
+.span{position:absolute;top:3px;height:12px;border-radius:2px;background:var(--bar)}
+.span.ours{background:var(--red)}
+.span.min{width:3px!important;margin-left:-1px}
+.val{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val.ours{color:var(--red);font-weight:600}
+.axis{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 9.5rem;gap:14px;font-size:13px;color:var(--mute);padding-top:6px}
+.axis .ticks{position:relative;height:18px}
+.axis .ticks i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:12px;max-width:52em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:601px){#list td:nth-child(5){white-space:nowrap}}
+tr.cat td{font-weight:800;font-stretch:112%;padding-top:18px;border-bottom:1px solid var(--ink)}
+td a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+td a:hover{text-decoration-color:var(--red)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--rule);border-radius:3px;color:var(--mute);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:28px}
+.yes{color:var(--ink)}
+.no{color:var(--red);font-weight:600}
+td.ours{color:var(--red);font-weight:600}
+ol{padding-left:1.3em;max-width:50em}
+ol li{margin-bottom:8px}
+footer{border-top:10px solid var(--ink);padding:18px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){
+.row,.axis{grid-template-columns:minmax(0,1fr) 7.5rem;gap:6px 10px}
+.row .lab{grid-column:1/-1}
+.axis>span:first-child{display:none}
+table{font-size:13px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack tr.cat{border-bottom:1px solid var(--ink)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);white-space:normal}
+.stack td.n{text-align:start}
+.stack tr.cat td{padding-inline-start:0}
+.stack tr.cat td::before{content:none}
+.stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="meta">2026년 12월 7일 · 크몽 상품 페이지 22개 직접 확인 · 「1인 개발자 게임 출시 대행 사업 기획서」 가격 가설 검증용</p>
+<h1>크몽에서 출시 외주를 하나씩 사 모으면 <span style="white-space:nowrap">129만~354만 원</span>, 우리 스탠더드 가설은 그 3~12배</h1>
+<p class="lead">스팀 출시 대행 자체는 7.9만~29.9만 원이고, 트레일러·이미지·인플루언서·컨설팅까지 같은 수준의 패키지로 묶어도 번역 제외 354만 원 이하다. <b>스탠더드 1,000~1,500만 원을 받으려면 가격 차이를 설명할 '6개월 출시 운영 책임'이 상품의 중심이어야 하고, 라이트 200~300만 원은 지금 범위로는 시장 가격과 맞지 않는다.</b></p>
+<div class="figs">
+<div><strong>7.9만~29.9만</strong><span>크몽 스팀·스토브 출시 대행 (1개 상품, 리뷰 0건)</span></div>
+<div><strong>129만~354만</strong><span>크몽 외주 6종 조립 비용, 번역 제외·수수료 4.5% 포함</span></div>
+<div><strong>150만~180만</strong><span>영어 현지화 1만 단어 가정 (단어당 150~180원)</span></div>
+<div class="hot"><strong>1,000만~1,500만</strong><span>우리 스탠더드 가설 (실비 별도)</span></div>
+</div>
+<div class="board" id="board" aria-label="가격 범위 비교"></div>
+<div class="axis"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+<p class="note">검은 막대는 크몽 상품 가격대, 빨간 막대는 기획서의 가격 가설. 조립 비용은 아래 6개 상품의 최저·차상위 패키지 합계에 크몽 결제 수수료 4.5%를 더한 값이며, 의뢰인이 직접 일정을 짜고 업체를 관리한다는 전제다.</p>
+</header>
+
+<section id="parts">
+<h2>출시 외주 6종의 가격: 트레일러와 인플루언서가 가장 비싸고, 스토어 등록은 가장 싸다</h2>
+<p>스탠더드 패키지 범위에 대응하는 크몽 상품을 하나씩 골라 가격대를 비교했다. 현지화는 분량에 따라 크게 달라 별도 행으로 둔다.</p>
+<div class="board" id="parts-board" aria-label="외주 항목별 가격"></div>
+<div class="axis"><span></span><div class="ticks" id="parts-ticks"></div><span></span></div>
+<p class="note">인플루언서 상품은 광고 비용 별도, 트레일러 상품은 기획비·성우·배우 섭외비 별도. 영어 현지화는 1만 단어(인디 게임 텍스트량 가정)를 단어당 150원(번역+에디팅)~180원(감수 포함)으로 계산했다.</p>
+</section>
+
+<section id="list">
+<h2>조사한 크몽 상품 17개: 스팀 전용 출시 대행은 1개뿐이고 아직 거래 실적이 없다</h2>
+<p>모바일 스토어 출시 대행은 거래 100건 이상인 상품이 여럿인데, 스팀·스토브 출시 대행은 1개 상품만 확인됐고 리뷰가 없다. 스팀 출시 수요가 크몽에서 아직 형성되지 않았거나, 공급이 비어 있다는 신호다.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>상품</th><th class="n">STANDARD</th><th class="n">DELUXE</th><th class="n">PREMIUM</th><th>작업일</th><th>실적</th><th>범위와 메모</th></tr></thead>
+<tbody>
+<tr class="cat"><td colspan="7">출시 대행</td></tr>
+<tr><td><a href="https://kmong.com/gig/808864">스팀 스토브 게임 출시 작업</a></td><td class="n">79,000</td><td class="n">149,000</td><td class="n">299,000</td><td>7 / 14 / 21일</td><td>리뷰 0</td><td>S: 상점 등록만 · D: + 빌드 업로드·실행 테스트 · P: 스팀+스토브, 한국어 소개문</td></tr>
+<tr><td><a href="https://kmong.com/gig/527055">구글·애플 앱 출시 대행, 반려 대응</a></td><td class="n">29,000</td><td class="n">149,000</td><td class="n">299,000</td><td>1 / 3 / 7일</td><td>거래 119 · 리뷰 11</td><td>S: 반려 위험 리포트 · P: 양대 마켓 출시, 재제출 2회</td></tr>
+<tr><td><a href="https://kmong.com/gig/547682">플레이스토어 앱 출시 대행</a></td><td class="n">150,000</td><td class="n">370,000</td><td class="n">500,000</td><td>7 / 8 / 9일</td><td>거래 176 · 리뷰 28</td><td>P: 스크린샷·그래픽 이미지, 앱 서명 포함</td></tr>
+<tr><td><a href="https://kmong.com/gig/639438">앱스토어 iOS 출시 대행</a></td><td class="n">150,000</td><td class="n">370,000</td><td class="n">550,000</td><td>7 / 8 / 10일</td><td>거래 176 · 리뷰 7</td><td>D부터 빌드·바이너리 전송 포함</td></tr>
+<tr class="cat"><td colspan="7">컨설팅</td></tr>
+<tr><td><a href="https://kmong.com/gig/535224">20년 경력 앱/게임 제작 컨설팅</a></td><td class="n">99,000</td><td class="n">199,000</td><td class="n">299,000</td><td>2일</td><td>거래 79 · 리뷰 1</td><td>S: A4 1장 답변 · D: 화상 1시간 · P: 오프라인 1시간</td></tr>
+<tr class="cat"><td colspan="7">트레일러·영상</td></tr>
+<tr><td><a href="https://kmong.com/gig/392429">게임 광고/트레일러 2D 모션</a></td><td class="n">300,000</td><td class="n">1,000,000</td><td class="n">2,000,000</td><td>3 / 3 / 5일</td><td>거래 62 · 리뷰 55</td><td>15초 홍보영상(콘티 제공/제작) · P: 30초 대표 트레일러</td></tr>
+<tr><td><a href="https://kmong.com/gig/571004">게임 홍보 영상/트레일러</a></td><td class="n">440,000</td><td class="n">1,100,000</td><td class="n">3,300,000</td><td>4 / 10 / 20일</td><td>거래 12 · 리뷰 7</td><td>S: 인게임 종합 편집 · D: 2D 모션그래픽 · P: 실사 촬영. 기획비·성우 별도</td></tr>
+<tr><td><a href="https://kmong.com/gig/542939">게임 웹툰 트레일러, 프로모션 영상</a></td><td class="n">500,000</td><td class="n">1,500,000</td><td class="n">3,000,000</td><td>7 / 15 / 30일</td><td>거래 4 · 리뷰 4</td><td>컷 편집 → 캐릭터 애니메이션 → FX 추가</td></tr>
+<tr class="cat"><td colspan="7">아트</td></tr>
+<tr><td><a href="https://kmong.com/gig/690350">게임 배너 광고 이미지</a></td><td class="n">150,000</td><td class="n">290,000</td><td class="n">780,000</td><td>2 / 3 / 5일</td><td>거래 22 · 리뷰 14</td><td>배너 크기별. 스팀 캡슐 전용 상품은 찾지 못함</td></tr>
+<tr class="cat"><td colspan="7">현지화</td></tr>
+<tr><td><a href="https://kmong.com/gig/480265">게임 영어 번역·현지화 LQA</a></td><td class="n">단어당 150원</td><td class="n">단어당 180원</td><td class="n">시간당 3만~4.5만</td><td>분량별</td><td>거래 150</td><td>S: 번역+에디팅 · D: + 감수 · P: LQA. VAT 별도</td></tr>
+<tr><td><a href="https://kmong.com/gig/480965">게임 일본어 번역·현지화 LQA</a></td><td class="n">단어당 150원</td><td class="n">단어당 180원</td><td class="n">시간당 3만~4.5만</td><td>분량별</td><td>거래 150</td><td>영어 상품과 같은 업체·같은 단가</td></tr>
+<tr><td><a href="https://kmong.com/gig/175729">일·중·영 원어민 게임 번역 (큐앤씨)</a></td><td class="n" colspan="3">글자당 40~42원, 최소 5,000원</td><td>2일~</td><td>거래 3,391 · 리뷰 236</td><td>글자 단위 과금. 게임 대사·시나리오</td></tr>
+<tr class="cat"><td colspan="7">마케팅</td></tr>
+<tr><td><a href="https://kmong.com/gig/520900">해외 인플루언서 마케팅 캠페인</a></td><td class="n">330,000</td><td class="n">770,000</td><td class="n">1,100,000</td><td>20일</td><td>거래 343 · 리뷰 2</td><td>인플루언서 3명 중 1명 → 15명 중 10명. 광고 비용 별도</td></tr>
+<tr><td><a href="https://kmong.com/gig/535823">영어권 인플루언서 마케팅</a></td><td class="n">100,000</td><td class="n">180,000</td><td class="n">200,000</td><td>7 / 7 / 30일</td><td>거래 8 · 리뷰 1</td><td>연결만. P는 계약·관리 포함, 추가 비용 발생</td></tr>
+<tr><td><a href="https://kmong.com/gig/310103">게임 바이럴 마케팅</a></td><td class="n">33,000</td><td class="n">70,000</td><td class="n">630,000</td><td>5 / 10 / 15일</td><td>거래 213 · 리뷰 13</td><td>국내 커뮤니티 포스팅 1건 / 1건 / 10건</td></tr>
+<tr class="cat"><td colspan="7">콘솔</td></tr>
+<tr><td><a href="https://kmong.com/gig/494451">닌텐도 스위치 포팅 대행</a></td><td class="n" colspan="3">표시 9,900만~9,990만, 실제 1억 원 이상 협의</td><td>60 / 70 / 80일</td><td>리뷰 0</td><td>크몽 가격 상한 때문에 1억 미만으로 표시했다고 명시. 유니티 게임만</td></tr>
+<tr><td><a href="https://kmong.com/gig/708852">닌텐도 스위치 게임 퍼블리싱</a></td><td class="n" colspan="3">가격 표시 없음 (협의)</td><td>90일</td><td>리뷰 0</td><td>판매자 가니타니(스팀 판매작 『벨라티아』 개발사)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">게임 개발 자체를 파는 상품(스팀 출시 지원 포함 캐주얼 게임 개발 55만~330만 원 등)과 쇼핑몰 상품 등록 상품 5개는 출시 대행과 성격이 달라 표에서 뺐다. 표시 가격은 VAT 표기가 상품마다 다르며, 대부분 결제 시 수수료 4.5%(VAT 포함)가 추가된다.</p>
+</section>
+
+<section id="gap">
+<h2>크몽 상품이 다루지 않는 영역이 스탠더드 가격의 근거가 된다</h2>
+<p>스팀 출시 대행 상품은 출시 이후 패치·업데이트, 이미지·영상 제작, 번역을 범위 밖으로 명시한다. 각 외주를 연결하고 일정을 책임지는 사람이 없다는 점이 우리가 채울 자리다.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>업무</th><th>크몽에서 구할 수 있나</th><th>우리 스탠더드</th></tr></thead>
+<tbody>
+<tr><td>스토어 페이지 등록, 빌드 업로드</td><td class="yes">있음 · 7.9만~29.9만 원</td><td>포함</td></tr>
+<tr><td>트레일러, 캡슐·배너 이미지</td><td class="yes">있음 · 건별 15만~330만 원</td><td>디렉션 포함, 제작은 실비</td></tr>
+<tr><td>번역, LQA</td><td class="yes">있음 · 단어당 150~180원</td><td>업체 관리·검수 포함, 번역은 실비</td></tr>
+<tr><td>인플루언서·커뮤니티 홍보</td><td class="yes">있음 · 3.3만~110만 원, 광고비 별도</td><td>키 배포·보도자료 포함</td></tr>
+<tr><td>6개월 출시 일정 설계와 외주 조율</td><td class="no">없음</td><td class="ours">핵심 가치</td></tr>
+<tr><td>위시리스트 전략, Next Fest 운영</td><td class="no">없음</td><td class="ours">핵심 가치</td></tr>
+<tr><td>등급분류·세금 서류</td><td class="no">전용 상품 없음</td><td class="ours">포함</td></tr>
+<tr><td>출시 후 패치·할인 일정 운영</td><td class="no">범위 밖으로 명시</td><td class="ours">출시 후 1개월 포함</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="proposal">
+<h2>가격 가설 수정 제안: 라이트는 낮춰서 유입용으로, 스탠더드는 월 관리비로 쪼개 보여준다</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>티어</th><th class="n">기존 가설</th><th class="n">수정 제안</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>라이트</td><td class="n">200만~300만</td><td class="n ours">30만~60만</td><td>크몽 스팀 출시 대행 PREMIUM 29.9만 원 + 컨설팅 1시간 9.9만~19.9만 원 수준. 출시 진단 리포트를 더해 스탠더드 상담으로 연결하는 유입 상품으로 쓴다</td></tr>
+<tr><td>스탠더드</td><td class="n">1,000만~1,500만</td><td class="n ours">월 150만~200만 × 6개월<br>(900만~1,200만) + 외주 실비</td><td>크몽 조립 비용(129만~354만)은 실비로 투명하게 따로 청구하고, 관리비는 일정·조율·위시리스트 전략의 대가로 설명한다. 월 단위로 보여주면 총액 부담이 줄어든다</td></tr>
+<tr><td>프리미엄</td><td class="n">2,000만~3,000만</td><td class="n">유지</td><td>콘솔 포팅은 크몽에서도 1억 원 이상이라 포팅 자체는 제휴사 실비로 두고, 관리·라이브 운영만 가격에 반영한다</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">수정 제안도 가설이다. 기획서의 파일럿 2건에서 업무 시간을 측정한 뒤 확정하는 것이 맞다. 손익분기(연 고정비 약 2.16억 원)를 월 관리비 175만 원 기준으로 다시 계산하면 연간 약 123개월분, 동시 운영 약 10건이 필요하다. PM 2명이면 1인당 5건으로 기존 가정(3~4건)보다 많으므로, 업무 표준화로 처리량을 늘리거나 관리비를 200만 원 쪽으로 잡아야 한다.</p>
+</section>
+
+<section id="method">
+<h2>조사 방법과 한계</h2>
+<ol>
+<li>2026년 12월 7일, 크몽 상품 페이지 22개의 패키지 가격·작업일·거래 실적을 직접 확인했다. 크몽 검색은 사이트 구조상 직접 조회할 수 없어 웹 검색으로 찾은 상품만 포함했으므로, 누락된 상품이 있을 수 있다.</li>
+<li>가격은 판매자가 수시로 바꿀 수 있다. 표의 금액은 조사일 기준이다.</li>
+<li>'실적'은 페이지에 표시된 총 거래 건수와 리뷰 수다. 거래 건수는 판매자의 다른 상품을 합친 값일 수 있다.</li>
+<li>영어 현지화 1만 단어, 조립 묶음의 상품 선택은 비교를 위한 가정이다.</li>
+</ol>
+</section>
+</div>
+<footer><div class="wrap">출처: 각 상품명에 연결된 크몽 상품 페이지 (2026-12-07 확인). 결제 수수료 4.5%는 크몽 결제 화면 안내 기준.</div></footer>
+
+<script>
+{
+const man = v => {const m = v/10000; return (m>=100? Math.round(m).toLocaleString('ko-KR') : (Math.round(m*10)/10).toLocaleString('ko-KR'))+'만'};
+const fee = 1.045;
+const parts = [
+  {l:'스토어 등록·빌드 업로드', s:'스팀 스토브 출시 작업 D~P', lo:149000, hi:299000},
+  {l:'출시 컨설팅', s:'앱/게임 제작 컨설팅 S~P', lo:99000, hi:299000},
+  {l:'트레일러', s:'게임 홍보 영상 S~D', lo:440000, hi:1100000},
+  {l:'캡슐·배너 이미지', s:'게임 배너 광고 이미지 S~D', lo:150000, hi:290000},
+  {l:'해외 인플루언서', s:'인플루언서 캠페인 S~D, 광고비 별도', lo:330000, hi:770000},
+  {l:'국내 커뮤니티 바이럴', s:'게임 바이럴 마케팅 D~P', lo:70000, hi:630000},
+  {l:'영어 현지화 1만 단어', s:'게임 영어 번역 S~D, 별도 항목', lo:1500000, hi:1800000, sep:true}
+];
+const base = parts.filter(p=>!p.sep);
+const sLo = base.reduce((a,p)=>a+p.lo,0)*fee, sHi = base.reduce((a,p)=>a+p.hi,0)*fee;
+const tr = parts.find(p=>p.sep);
+const totals = [
+  {l:'크몽 스팀 출시 대행', s:'단일 상품 S~P', lo:79000, hi:299000},
+  {l:'크몽 외주 6종 조립', s:'번역 제외, 수수료 포함', lo:sLo, hi:sHi},
+  {l:'크몽 6종 + 영어 현지화', s:'1만 단어 가정, 수수료 포함', lo:sLo+tr.lo*fee, hi:sHi+tr.hi*fee},
+  {l:'우리 라이트 가설', s:'기획서 기존 가설', lo:2000000, hi:3000000, ours:true},
+  {l:'우리 스탠더드 가설', s:'실비 별도', lo:10000000, hi:15000000, ours:true}
+];
+const render = (el, tk, rows, max, step) => {
+  el.innerHTML = rows.map(r => {
+    const a = r.lo/max*100, w = Math.max((r.hi-r.lo)/max*100, 0);
+    return `<div class="row"><div class="lab">${r.l}<small>${r.s}</small></div><div class="track"><span class="span${r.ours?' ours':''}${w<0.6?' min':''}" style="left:${a}%;width:${w}%"></span></div><div class="val${r.ours?' ours':''}">${man(r.lo)}~${man(r.hi)} 원</div></div>`;
+  }).join('');
+  const n = Math.round(max/step);
+  tk.innerHTML = Array.from({length:n+1},(_,i)=>i).filter(i=>innerWidth>=600||i%2===0).map(i=>`<i style="left:${i/n*100}%">${i===0?'0':man(i*step)}</i>`).join('');
+};
+const draw = () => {
+  render(document.getElementById('board'), document.getElementById('ticks'), totals, 16000000, 2000000);
+  render(document.getElementById('parts-board'), document.getElementById('parts-ticks'), parts, 2000000, 250000);
+};
+draw();
+let t0; addEventListener('resize', () => {clearTimeout(t0); t0 = setTimeout(draw, 120);});
+}
+</script>
+</body>
+</html>
